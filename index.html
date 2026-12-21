@@ -2,19 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a3b57">
 <title>Team Calanova · Registro Varadero</title>
-<meta name="claude:search" content="Prototipo navegable de una app de partes de trabajo para el varadero de un puerto deportivo. El operario ve sus trabajos del día, registra horas y material con botones grandes y recibe un aviso automático si falta algo; el coordinador asigna trabajos, valida partes y prepara el cierre. Datos ficticios, sin backend, con estados de carga, vacío, error y sin conexión.">
+<meta name="description" content="Partes de trabajo del varadero: el operario registra horas y material desde el móvil y la coordinadora asigna, valida y prepara el cierre. Versión operativa con datos de ejemplo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
-/* Sistema visual (5 colores): azul Calanova = acción y marca · arena = fondo · rojo = error/bloqueo · ámbar = aviso (reglas e IA) · verde = hecho.
-   Tipografía: Barlow Condensed (títulos y cifras) + Barlow (texto), cifras tabulares. 4 niveles: 26 / 20 / 16 / 13 px. */
+/* Sistema visual del Sprint 3 (se mantiene): azul Calanova = acción y marca · arena = fondo · rojo = error/bloqueo ·
+   ámbar = aviso · verde = hecho. Barlow Condensed (títulos y cifras) + Barlow (texto), cifras tabulares. */
 :root{color-scheme:light dark;
 --azul:light-dark(#3a3b57,#c7c6ea);--azul-t:light-dark(#fff,#16172a);--azul-s:light-dark(#e6e6ef,#2a2b42);
---bg:light-dark(#f4f2ed,#121320);--card:light-dark(#fff,#1d1e2e);--ink:light-dark(#22232f,#ecebf3);--mute:light-dark(#62626f,#a9a9ba);--line:light-dark(#dedad0,#33344a);
---rojo:light-dark(#a51f2a,#ff8a8f);--rojo-s:light-dark(#f8e3e4,#3d1d22);--ambar:light-dark(#7a5508,#f2c66b);--ambar-s:light-dark(#fdf0d6,#3a2f15);--verde:light-dark(#2e7556,#7fd3a0);--verde-s:light-dark(#e1f1e8,#17332a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:light-dark(#f4f2ed,#121320);--card:light-dark(#fff,#1d1e2e);--ink:light-dark(#22232f,#ecebf3);--mute:light-dark(#55555f,#b4b4c4);--line:light-dark(#dedad0,#33344a);
+--rojo:light-dark(#a51f2a,#ff8a8f);--rojo-s:light-dark(#f8e3e4,#3d1d22);--ambar:light-dark(#6f4c05,#f2c66b);--ambar-s:light-dark(#fdf0d6,#3a2f15);--verde:light-dark(#256348,#7fd3a0);--verde-s:light-dark(#e1f1e8,#17332a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2,h3,.n{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
@@ -22,42 +22,50 @@ h1{font-size:26px}h2{font-size:20px;font-family:Barlow,sans-serif;font-weight:60
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
+
 .top{background:#3a3b57;color:#fff;position:sticky;top:0;z-index:20}
 .top .in{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1240px;margin:0 auto}
 .brand{font:700 16px "Barlow Condensed",sans-serif;letter-spacing:.02em}.brand small{font:500 13px Barlow,sans-serif;opacity:.75;margin-left:8px}
 .who{margin-left:auto;white-space:nowrap;text-align:right;font-size:13px;line-height:1.2}.who small{display:block;opacity:.75;font-size:13px}
-@media(max-width:600px){.brand small{display:none}.top .in{padding:8px 12px;gap:8px}.tst>button .lg{display:none}}
+.swb{border-radius:8px;min-height:40px;padding:0 12px;border:1px solid #ffffff66;background:transparent;color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.net{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:#ffffff1f;color:#fff}
+.net.w{background:#f2c66b;color:#2b2104}.net.e{background:#ff8a8f;color:#2b0507}
+@media(max-width:600px){.brand small{display:none}.top .in{padding:8px 12px;gap:8px}.net .lg{display:none}}
 .demo{background:var(--ambar-s);color:var(--ambar);font-size:13px;text-align:center;padding:4px 12px}
 .off{background:var(--ambar);color:light-dark(#fff,#1d1e2e);font-weight:600;font-size:16px;text-align:center;padding:8px 12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--azul);background:var(--azul);color:var(--azul-t);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
-.btn.sec{background:transparent;color:var(--azul)}.btn.full{width:100%}.btn.big{min-height:58px;font-size:16px}
-.btn.sm{min-height:40px;padding:0 12px;font-size:16px}.btn:disabled{opacity:.4;cursor:not-allowed}
-.lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--azul);background:var(--azul);color:var(--azul-t);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn.sec{background:transparent;color:var(--azul)}.btn.full{width:100%}.btn.big{min-height:58px;font-size:17px}
+.btn.sm{min-height:40px;padding:0 12px;font-size:15px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.rojo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.lnk{background:none;border:0;padding:0;color:var(--azul);text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--azul-s);color:var(--azul);white-space:nowrap}
 .tag.ok{background:var(--verde-s);color:var(--verde)}.tag.av{background:var(--ambar-s);color:var(--ambar)}.tag.err{background:var(--rojo-s);color:var(--rojo)}
 .sk{background:linear-gradient(90deg,var(--line) 0,light-dark(#ece9e1,#2a2b3d) 50%,var(--line) 100%);background-size:200% 100%;animation:sh 1.5s infinite linear;border-radius:6px;height:14px}
 @keyframes sh{to{background-position:-200% 0}}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:16px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1}
-</style>
-<header class="top"><div class="in"><span class="brand">Team Calanova<small>Registro Varadero</small></span><div class="who" id="who"></div><div class="tst" id="tst"></div></div></header>
-<div class="demo">Prototipo con datos ficticios · sin backend · los cambios se guardan solo en este navegador</div>
-<div id="offbar"></div>
+.toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:16px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:rot .9s linear infinite;flex:none}@keyframes rot{to{transform:rotate(1turn)}}
 
-<style>
-/* ---- operario: una columna, pensada para móvil ---- */
-.op{max-width:560px;margin:0 auto;padding:16px 16px 120px;display:grid;gap:12px}
-.hello h1{font-size:26px}.hello p{margin:2px 0 0;color:var(--mute)}
-.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--verde)}
+/* ---- operario ---- */
+.opv .s{font-size:15px}
+.op{max-width:560px;margin:0 auto;padding:16px 16px 140px;display:grid;gap:12px}
+.hello h1{font-size:28px}.hello p{margin:2px 0 0;color:var(--mute);font-size:17px}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--verde)}
 .job{display:grid;gap:4px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
-.job .t{font:700 20px "Barlow Condensed",sans-serif}.job .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.next{border:2px solid var(--azul);padding:18px}.next .t{font-size:26px}
+.job .t{font:700 22px "Barlow Condensed",sans-serif}.job .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.next{border:2px solid var(--azul);padding:18px}.next .t{font-size:30px}
 .fix{border:2px solid var(--rojo);background:var(--rojo-s)}.fix .t{color:var(--rojo)}
-.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:10px 2px 0}
+/* Mejora visual 2: trabajo en curso como bloque de alto contraste con el cronómetro como dato principal */
+.run{background:#1f2033;color:#fff;border:0;border-radius:14px;padding:18px;display:grid;gap:6px}
+.run .lab{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#9fe3bd}
+.run .lab i{width:12px;height:12px;border-radius:50%;background:#6fdc9f;animation:pul 1.4s infinite}@keyframes pul{50%{opacity:.25}}
+.run .t{font:700 30px "Barlow Condensed",sans-serif}.run .d{font-size:17px;color:#d6d6e6}
+.run .clk{font:700 64px/1 "Barlow Condensed",sans-serif;margin:6px 0 2px;letter-spacing:.01em}
+.run .clk small{font:600 18px Barlow,sans-serif;color:#d6d6e6;margin-left:6px}
+.run .btn{background:#fff;border-color:#fff;color:#1f2033;min-height:60px;font-size:18px;margin-top:8px}
+.run .lnk{color:#fff}
+.run .late{background:#f2c66b;color:#2b2104;border-radius:10px;padding:10px 12px;font-weight:600;font-size:16px}
+.lbl{font-size:14px;font-weight:700;color:var(--mute);margin:10px 2px 0;text-transform:uppercase;letter-spacing:.05em}
 .call{text-align:center;display:grid;gap:4px;justify-items:center;margin-top:8px}
 .empty{text-align:center;display:grid;gap:10px;justify-items:center;padding:28px 18px}.empty .ic{font-size:34px;line-height:1}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:15}
@@ -67,99 +75,115 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .blk h2{display:flex;justify-content:space-between;align-items:baseline}
 .blk.mat{border:2px solid var(--azul)}
 .step{display:grid;grid-template-columns:auto 56px 1fr 56px;align-items:center;gap:8px}.step span{font-weight:600}
-.step b{font:700 26px "Barlow Condensed",sans-serif;text-align:center}
+.step b{font:700 28px "Barlow Condensed",sans-serif;text-align:center}
 .pm{min-height:56px;min-width:56px;border-radius:10px;border:2px solid var(--azul);background:transparent;color:var(--azul);font-size:26px;font-weight:600}
 .pm:disabled{opacity:.35}
 .tot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;font-weight:600}.tot b{font:700 26px "Barlow Condensed",sans-serif}
 .ml{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
 .ml .q{display:flex;align-items:center;gap:6px}.ml .q b{min-width:70px;text-align:center;font:700 20px "Barlow Condensed",sans-serif}
-.ml .pm{min-height:46px;min-width:46px;font-size:22px}
-.chk{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}.chk input{width:24px;height:24px;accent-color:var(--azul)}
+.ml .pm{min-height:48px;min-width:48px;font-size:22px}
+.hab{display:flex;flex-wrap:wrap;gap:8px}
+.hb{min-height:48px;border-radius:999px;border:2px dashed var(--azul);background:var(--azul-s);color:var(--azul);font-weight:600;padding:0 16px}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}.chk input{width:26px;height:26px;accent-color:var(--azul)}
 .err{background:var(--rojo-s);color:var(--rojo);border-radius:10px;padding:10px 12px;font-weight:600;font-size:16px}
+.note{background:var(--ambar-s);color:var(--ambar);border-radius:10px;padding:10px 12px;font-weight:600}
 .done{text-align:center;display:grid;gap:12px;justify-items:center;padding-top:20px}.done .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:var(--verde-s);color:var(--verde)}
 .done .ic.av{background:var(--ambar-s);color:var(--ambar)}
 .sum{width:100%;text-align:left}.sum div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
-.picker{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 auto;padding:24px 16px}
+.picker{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 auto;padding:24px 16px 60px}
 .pp{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:64px;color:var(--ink)}
-.pp b{font:700 20px "Barlow Condensed",sans-serif}
-</style>
+.pp b{font:700 22px "Barlow Condensed",sans-serif}
 
-<style>
-/* ---- paneles inferiores (material y aviso de la IA) ---- */
+/* ---- paneles inferiores ---- */
 .scrim{position:fixed;inset:0;background:#0009;z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;max-height:88vh;overflow:auto}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;max-height:90vh;overflow:auto}
 .cat{display:grid;gap:8px}
 .ci{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px;color:var(--ink)}
 .ci.on{border:2px solid var(--azul)}
-.ia{border-top:6px solid var(--ambar)}.ia .fact{font:700 20px "Barlow Condensed",sans-serif;color:var(--ink)}
-.ialbl{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
-.proc{display:grid;gap:14px;justify-items:center;text-align:center;padding:26px 10px}
-.spin{width:36px;height:36px;border-radius:50%;border:4px solid var(--azul-s);border-top-color:var(--azul);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(1turn)}}
-.steps{display:grid;gap:6px;text-align:left;font-size:16px}.steps .d{color:var(--mute)}.steps .c{font-weight:600}
-</style>
+.otro{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+.f{display:grid;gap:4px;font-weight:600;font-size:16px}.f select,.f input{min-height:50px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:17px;font-weight:400}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}.seg button.on{background:var(--azul);color:var(--azul-t);border-color:var(--azul)}
+.avs{border-top:6px solid var(--ambar)}.avs .fact{font:700 22px "Barlow Condensed",sans-serif;color:var(--ink)}
+.avlbl{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
 
-<style>
-/* ---- coordinador: barra lateral en tablet/escritorio, barra inferior en móvil ---- */
+/* ---- coordinador ---- */
 .co{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1240px;margin:0 auto;min-height:calc(100vh - 80px)}
-.nav{border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px;position:sticky;top:52px;align-self:start}
+.nav{border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px;position:sticky;top:60px;align-self:start}
 .nav a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;min-height:48px}
-.nav a.on{background:var(--azul);color:var(--azul-t)}.nav .cnt{font-size:13px;background:var(--ambar-s);color:var(--ambar);border:1px solid var(--ambar);border-radius:999px;padding:0 8px}
-.nav .sw{margin-top:auto;padding:12px}
-.main{padding:20px 24px 40px;display:grid;gap:16px;align-content:start}
+.nav a.on{background:var(--azul);color:var(--azul-t)}.nav .cnt{font-size:13px;font-weight:700;background:var(--rojo);color:#fff;border-radius:999px;padding:0 8px;min-width:24px;text-align:center}
+.main{padding:20px 24px 40px;display:grid;gap:18px;align-content:start}
 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.kc{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:2px;color:var(--ink)}
-.kc .n{font-size:26px}.kc.r{border-left:6px solid var(--ambar)}.kc.g{border-left:6px solid var(--verde)}.kc.b{border-left:6px solid var(--azul)}
-.aisum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
-.aisum ul{margin:0;padding-left:20px}
+/* Mejora visual 1: una cifra principal con su desglose y acción; el resto, secundario */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.hm{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--rojo);border-radius:12px;padding:18px 20px;display:grid;gap:6px;align-content:start}
+.hm.zero{border-left-color:var(--verde)}
+.hm .lab{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.hm .big{display:flex;align-items:baseline;gap:12px}.hm .big .n{font-size:64px;line-height:.95}
+.hm .brk{display:flex;flex-wrap:wrap;gap:6px}.hm .btn{justify-self:start;margin-top:6px}
+.sec2{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px;display:grid}
+.sec2 a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sec2 a:last-child{border-bottom:0}.sec2 .n{font-size:28px;min-width:2ch;text-align:right}
+.sec2 a.warn .n{color:var(--ambar)}
+.aisum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px}
+.aisum ul{margin:0;padding-left:20px;display:grid;gap:4px}.aisum .att{display:grid;gap:6px}
+.aisum .att button{display:flex;gap:10px;align-items:baseline;text-align:left;background:var(--ambar-s);border:0;border-radius:8px;padding:8px 12px;color:var(--ink)}
+.aisum .att b{white-space:nowrap}.aihd{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.ailbl{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ailbl .tag{background:light-dark(#ece6fb,#2c2545);color:light-dark(#4b2c9a,#c8b6ff)}
 .list{display:grid;gap:8px}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;color:var(--ink);width:100%}
 .li .t{font:700 20px "Barlow Condensed",sans-serif}
+.hb2{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}.hb2 i{display:block;height:100%;background:var(--verde)}.hb2 i.r{background:light-dark(#9a9bc0,#6d6e98)}
 .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
 .col h2{display:flex;justify-content:space-between}
 .aj{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;background:var(--bg)}
 .aj select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 8px;font-size:16px}
-.f{display:grid;gap:4px;font-weight:600;font-size:16px}.f select,.f input{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px;font-weight:400}
-.side{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--card);z-index:45;padding:20px;display:grid;gap:14px;align-content:start;overflow:auto;border-left:1px solid var(--line)}
+.side{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);z-index:45;padding:20px;display:grid;gap:14px;align-content:start;overflow:auto;border-left:1px solid var(--line)}
 .dl{display:grid;gap:0}.dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
 .avbox{background:var(--ambar-s);color:var(--ambar);border-radius:10px;padding:12px;display:grid;gap:4px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
 @media(max-width:700px){
  .co{grid-template-columns:1fr}.main{padding:16px 16px 100px}
  .nav{position:fixed;top:auto;bottom:0;left:0;right:0;flex-direction:row;border-right:0;border-top:1px solid var(--line);background:var(--card);z-index:15;padding:6px;gap:2px}
- .nav a{flex:1;flex-direction:column;justify-content:center;gap:0;font-size:13px;padding:6px 2px;text-align:center;min-height:56px}.nav a .ic{font-size:18px}
- .nav .sw{display:none}.kp{grid-template-columns:1fr}
+ .nav a{flex:1;flex-direction:column;justify-content:center;gap:0;font-size:13px;padding:6px 2px;text-align:center;min-height:56px;position:relative}.nav a .ic{font-size:18px}
+ .nav .cnt{position:absolute;top:2px;right:18%}
+ .hm .big .n{font-size:56px}
 }
-@media(min-width:701px){.nav .ic{display:none}.swm{display:none}}
-.swm{text-align:center;margin:8px 0 0}
+@media(min-width:701px){.nav .ic{display:none}}
+.foot{max-width:1240px;margin:0 auto;padding:0 16px 30px;text-align:center}
 </style>
-
-<style>
-/* ---- panel de pruebas de estados ---- */
-.tst{position:relative}
-.tst>button{border-radius:8px;min-height:36px;padding:0 10px;border:1px solid #ffffff55;background:transparent;color:#fff;font-weight:600;font-size:13px}
-.tstp{position:absolute;right:0;top:44px;width:290px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;box-shadow:0 10px 30px #0003;z-index:50}
-.tstp label{display:flex;gap:10px;align-items:center;font-size:16px;min-height:40px}.tstp input{width:20px;height:20px;accent-color:var(--azul)}
-</style>
-
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><span class="brand">Team Calanova<small>Registro Varadero</small></span><span id="net"></span><div class="who" id="who"></div><span id="swp"></span></div></header>
+<div class="demo" id="demo">Datos de ejemplo para pruebas · los cambios se guardan de verdad y los ve cualquiera que abra la app</div>
+<div id="offbar"></div>
 <main id="app"><div class="op"><div class="sk" style="height:28px;width:60%"></div><div class="sk" style="height:110px"></div><div class="sk" style="height:70px"></div></div></main>
 <div id="layer"></div>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-/* ================= datos ficticios ================= */
+/* ================= utilidades ================= */
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const addD=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)};
-const T=ymd(new Date());
+let T=ymd(new Date());
 const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const dlabel=s=>{const d=new Date(s+'T12:00:00');return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 const hm=m=>m==null?'--:--':pad(Math.floor(m/60))+':'+pad(m%60);
 const dur=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
+const durC=m=>dur(m).replace(' 00 min','');
 const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const nowR5=()=>Math.round(nowMin()/5)*5;
+const hToMin=h=>{const [a,b]=h.split(':');return +a*60+ +b};
+const uid=()=>'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 
+/* ================= catálogo (datos de ejemplo) ================= */
 const MAT={
  pin_af:{n:'Pintura antifouling',u:'L',st:0.5,max:30},lija80:{n:'Lija grano 80',u:'ud.',st:1,max:60},lija120:{n:'Lija grano 120',u:'ud.',st:1,max:60},
  disolv:{n:'Disolvente',u:'L',st:0.5,max:15},cinta:{n:'Cinta de carrocero',u:'ud.',st:1,max:20},rodillo:{n:'Rodillo',u:'ud.',st:1,max:10},
@@ -167,48 +191,101 @@ const MAT={
  deseng:{n:'Desengrasante',u:'L',st:0.5,max:20},bayeta:{n:'Bayeta',u:'ud.',st:1,max:20},
  anodo_e:{n:'Ánodo de eje',u:'ud.',st:1,max:8},anodo_f:{n:'Ánodo de flap',u:'ud.',st:1,max:8},
  propsp:{n:'Kit Propspeed',u:'ud.',st:1,max:3}};
+/* hab = material habitual de la tarea con la cantidad típica (un toque = añadir) */
 const TASK={
- antifouling:{n:'Antifouling',mats:['pin_af','lija80','disolv','cinta','rodillo'],key:'pin_af'},
- lijado:{n:'Lijado de casco',mats:['lija80','lija120','disolv'],key:'lija80'},
- pulido:{n:'Pulido de casco',mats:['pulim','boina','cera'],key:'pulim'},
- limpieza:{n:'Limpieza de cubierta',mats:['deseng','bayeta'],key:null},
- anodos:{n:'Cambio de ánodos',mats:['anodo_e','anodo_f'],key:'anodo_e'},
- propspeed:{n:'Propspeed en hélices',mats:['propsp','lija120','disolv'],key:'propsp'}};
+ antifouling:{n:'Antifouling',mats:['pin_af','lija80','disolv','cinta','rodillo'],key:'pin_af',hab:[['pin_af',4],['lija80',4],['rodillo',1]],lim:8},
+ lijado:{n:'Lijado de casco',mats:['lija80','lija120','disolv'],key:'lija80',hab:[['lija80',6],['lija120',4]],lim:6},
+ pulido:{n:'Pulido de casco',mats:['pulim','boina','cera'],key:'pulim',hab:[['pulim',1],['boina',1],['cera',0.5]],lim:8},
+ limpieza:{n:'Limpieza de cubierta',mats:['deseng','bayeta'],key:null,hab:[['deseng',1],['bayeta',2]],lim:4},
+ anodos:{n:'Cambio de ánodos',mats:['anodo_e','anodo_f'],key:'anodo_e',hab:[['anodo_e',1],['anodo_f',2]],lim:3},
+ propspeed:{n:'Propspeed en hélices',mats:['propsp','lija120','disolv'],key:'propsp',hab:[['propsp',1],['lija120',2]],lim:5}};
 const BOAT={Mistral:{e:12.4,p:'Pantalán 3'},Brisa:{e:9.8,p:'Explanada A2'},Aurora:{e:14.1,p:'Explanada B1'},Bonanza:{e:8.5,p:'Explanada A4'},Nordic:{e:11.2,p:'Explanada B3'},
  Gregal:{e:15.6,p:'Explanada C1'},Tramuntana:{e:10.3,p:'Explanada C2'},Llevant:{e:13.0,p:'Explanada A1'},Xaloc:{e:7.9,p:'Explanada B2'},Garbí:{e:16.2,p:'Explanada C3'}};
 const OPS=['Toni','Jordi','Marc','Pau'],COORD='Laura';
 const MOT=['Horas incorrectas','Falta material','Cantidad de material incorrecta','Barco o tarea equivocados'];
+const mN=m=>m.n||MAT[m.id]?.n||'Material',mU=m=>m.u||MAT[m.id]?.u||'ud.';
+const mSt=m=>MAT[m.id]?.st||(m.u==='ud.'?1:0.5);
 
-function seed(){const Y=addD(T,-1);let i=0;const J=(boat,task,op,day,h,st,extra)=>({id:'j'+(++i),boat,task,op,day,h,st,...extra});
- return {v:1,jobs:[
-  J('Nordic','lijado','Toni',Y,'15:00','corregir',{parte:{ini:900,fin:1050,mats:[],sinMat:true,ia:{st:'ok'}},dev:{motivo:'Falta material',txt:'Indica las lijas que usaste'}}),
-  J('Bonanza','limpieza','Toni',T,'08:00','enviado',{parte:{ini:480,fin:535,mats:[{id:'deseng',q:2},{id:'bayeta',q:3}],ia:{st:'ok'}},val:'pend'}),
+function seed(){const Y=addD(T,-1);const J=(boat,task,op,day,h,st,extra)=>({id:uid(),boat,task,op,day,h,st,run:null,parte:null,val:null,dev:null,...extra});
+ const M=(id,q)=>({id,n:MAT[id].n,u:MAT[id].u,q});
+ return [
+  J('Nordic','lijado','Toni',Y,'15:00','corregir',{parte:{ini:900,fin:1050,mats:[],sinMat:true,aviso:null},dev:{motivo:'Falta material',txt:'Indica las lijas que usaste'}}),
+  J('Bonanza','limpieza','Toni',T,'08:00','enviado',{parte:{ini:480,fin:535,mats:[M('deseng',2),M('bayeta',3)],aviso:null},val:'pend'}),
   J('Mistral','antifouling','Toni',T,'09:00','pendiente'),
   J('Brisa','lijado','Toni',T,'12:00','pendiente'),
   J('Aurora','pulido','Toni',T,'15:00','pendiente'),
-  J('Gregal','propspeed','Jordi',T,'08:00','enviado',{parte:{ini:480,fin:660,mats:[{id:'lija120',q:4}],ia:{st:'aviso',txt:'Falta el kit Propspeed. Has hecho un Propspeed y solo has puesto lija.'},conf:true},val:'pend'}),
-  J('Tramuntana','anodos','Jordi',T,'11:30','enviado',{parte:{ini:690,fin:780,mats:[{id:'anodo_e',q:2}],ia:{st:'sinrev'}},val:'pend'}),
+  J('Gregal','propspeed','Jordi',T,'08:00','enviado',{parte:{ini:480,fin:660,mats:[M('lija120',4)],aviso:{txt:'Falta el kit Propspeed. Has hecho un Propspeed y solo has puesto lija grano 120.',confirmado:true}},val:'pend'}),
+  J('Tramuntana','anodos','Jordi',T,'11:30','enviado',{parte:{ini:690,fin:780,mats:[M('anodo_e',2),{id:'otro',n:'Grasa de silicona',u:'ud.',q:1,otro:true}],aviso:null},val:'pend'}),
   J('Garbí','antifouling','Jordi',T,'14:00','pendiente'),
-  J('Llevant','pulido','Marc',Y,'08:00','enviado',{parte:{ini:480,fin:930,mats:[{id:'pulim',q:1.5},{id:'boina',q:2},{id:'cera',q:0.5}],ia:{st:'ok'}},val:'ok'}),
-  J('Xaloc','antifouling','Marc',Y,'08:00','enviado',{parte:{ini:480,fin:840,mats:[{id:'pin_af',q:5},{id:'lija80',q:6},{id:'rodillo',q:2}],ia:{st:'ok'}},val:'ok'}),
-  J('Bonanza','anodos','Marc',T,'10:00','enviado',{parte:{ini:600,fin:660,mats:[{id:'anodo_e',q:1},{id:'anodo_f',q:2}],ia:{st:'ok'}},val:'pend'}),
-  J('Aurora','limpieza','Pau',addD(T,1),'08:00','pendiente')],admin:[]}}
+  J('Llevant','pulido','Marc',Y,'08:00','enviado',{parte:{ini:480,fin:930,mats:[M('pulim',1.5),M('boina',2),M('cera',0.5)],aviso:null},val:'ok'}),
+  J('Xaloc','antifouling','Marc',Y,'08:00','enviado',{parte:{ini:480,fin:840,mats:[M('pin_af',5),M('lija80',6),M('rodillo',2)],aviso:null},val:'ok'}),
+  J('Bonanza','anodos','Marc',T,'10:00','enviado',{parte:{ini:600,fin:660,mats:[M('anodo_e',1),M('anodo_f',2)],aviso:null},val:'pend'}),
+  J('Gregal','lijado','Pau',Y,'14:00','en curso',{run:840}),
+  J('Aurora','limpieza','Pau',addD(T,1),'08:00','pendiente')]}
 
-/* ================= estado y persistencia ================= */
-const KEY='tcrv-demo-v1';
-let S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-if(!S||S.v!==1)S=seed();
-let U=null;try{U=JSON.parse(localStorage.getItem(KEY+'-user')||'null')}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const saveU=()=>{try{U?localStorage.setItem(KEY+'-user',JSON.stringify(U)):localStorage.removeItem(KEY+'-user')}catch(e){}};
-const SIM={off:false,iaErr:false,slow:false,empty:false,open:false};
-let V={view:'',job:null,draft:null,sheet:null,loading:false,detail:null,newJob:null,sent:null,devM:'',devT:''};
+/* ================= datos: Supabase con cola local para cuando no hay cobertura ================= */
+const CFG=window.RV_CONFIG||{};
+const sb=(CFG.url&&CFG.key&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key):null;
+const toRow=j=>({id:j.id,barco:j.boat,tarea:j.task,operario:j.op,dia:j.day,hora:j.h,estado:j.st,inicio_real:j.run??null,parte:j.parte??null,validacion:j.val??null,devolucion:j.dev??null});
+const fromRow=r=>({id:r.id,boat:r.barco,task:r.tarea,op:r.operario,day:r.dia,h:r.hora,st:r.estado,run:r.inicio_real,parte:r.parte,val:r.validacion,dev:r.devolucion});
+const OBK='rv-cola-v1';
+let Q={};try{Q=JSON.parse(localStorage.getItem(OBK)||'{}')}catch(e){Q={}}
+const saveQ=()=>{try{localStorage.setItem(OBK,JSON.stringify(Q))}catch(e){}};
+let S={jobs:[]},NET={st:'carga',err:''};          // st: carga | ok | guardando | cola | error | local
+let RES={st:'none',data:null,err:''};               // resumen IA del día
 
+async function loadAll(){
+ if(!sb){NET.st='error';NET.err='Falta configurar el servidor';S.jobs=[];return}
+ const {data,error}=await sb.from('trabajos').select('*').order('dia').order('hora');
+ if(error)throw error;
+ S.jobs=data.map(fromRow);
+ Object.values(Q).forEach(r=>{const j=fromRow(r),i=S.jobs.findIndex(x=>x.id===j.id);if(i>=0)S.jobs[i]=j;else S.jobs.push(j)});
+}
+let flushing=false;
+async function flush(){
+ if(!sb)return false;if(flushing)return false;const ids=Object.keys(Q);if(!ids.length){if(NET.st!=='error')NET.st='ok';paintNet();return true}
+ if(!navigator.onLine){NET.st='cola';paintNet();return false}
+ flushing=true;NET.st='guardando';paintNet();
+ const {error}=await sb.from('trabajos').upsert(ids.map(id=>Q[id]));
+ flushing=false;
+ if(error){NET.st='cola';NET.err=error.message;paintNet();return false}
+ const n=ids.length;ids.forEach(id=>delete Q[id]);saveQ();NET.st='ok';paintNet();
+ if(V.wasQueued){V.wasQueued=false;toast(n===1?'Cobertura recuperada · parte enviado':'Cobertura recuperada · '+n+' partes enviados');render()}
+ return true}
+/* Guarda un trabajo: primero en el móvil (cola) y después en el servidor. Devuelve true solo si el servidor lo confirma. */
+async function persist(j){Q[j.id]=toRow(j);saveQ();await flush();const ok=!Q[j.id];if(!ok)V.wasQueued=true;return ok}
+const pendingIds=()=>Object.keys(Q);
+
+function subscribe(){if(!sb)return;
+ sb.channel('trabajos').on('postgres_changes',{event:'*',schema:'public',table:'trabajos'},p=>{
+  if(p.eventType==='DELETE'){S.jobs=S.jobs.filter(j=>j.id!==p.old.id)}
+  else{if(Q[p.new.id])return;const j=fromRow(p.new),i=S.jobs.findIndex(x=>x.id===j.id);if(i>=0)S.jobs[i]=j;else S.jobs.push(j)}
+  softRender()}).subscribe()}
+async function loadResumen(){if(!sb)return;
+ const {data}=await sb.from('resumenes').select('*').eq('dia',T).maybeSingle();
+ RES=data?{st:'ok',data,err:''}:{st:'none',data:null,err:''}}
+async function genResumen(){RES={...RES,st:'gen'};render();
+ try{const {data,error}=await sb.functions.invoke('resumen-dia',{body:{dia:T}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);RES={st:'ok',data,err:''}}
+ catch(e){RES={...RES,st:'error',err:String(e.message||e)}}
+ render()}
+async function resetDemo(){
+ V.sheet={k:'busy',txt:'Restableciendo los datos de ejemplo…'};render();
+ Q={};saveQ();T=ymd(new Date());
+ const rows=seed().map(toRow);
+ const d1=await sb.from('trabajos').delete().neq('id','');
+ const d2=d1.error?d1:await sb.from('trabajos').insert(rows);
+ V.sheet=null;
+ if(d2.error){toast('No se han podido restablecer: '+d2.error.message);render();return}
+ await loadAll();V.draft=null;V.sent=null;toast('Datos de ejemplo restablecidos');route()}
+
+/* ================= estado de la interfaz ================= */
+let U=null;try{U=JSON.parse(localStorage.getItem('rv-perfil')||'null')}catch(e){}
+const saveU=()=>{try{U?localStorage.setItem('rv-perfil',JSON.stringify(U)):localStorage.removeItem('rv-perfil')}catch(e){}};
+let V={view:'',draft:null,sheet:null,loading:true,detail:null,newJob:null,sent:null,devM:'',devT:'',saving:false,wasQueued:false};
 const $=s=>document.querySelector(s);
-let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)};
 const job=id=>S.jobs.find(j=>j.id===id);
-const nowR5=()=>{const d=new Date();return Math.round((d.getHours()*60+d.getMinutes())/5)*5};
-const hToMin=h=>{const [a,b]=h.split(':');return +a*60+ +b};
 
 /* ================= rutas ================= */
 const OPV=['mis-trabajos','parte','enviado'],COV=['panel','validar','asignacion','cierre'];
@@ -216,11 +293,10 @@ function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){let h=location.hash.slice(1);
  if(!U)h='perfil';else if(U.r==='op'&&!OPV.includes(h))h='mis-trabajos';else if(U.r==='co'&&!COV.includes(h))h='panel';
  if(h==='parte'&&!V.draft)h='mis-trabajos';if(h==='enviado'&&!V.sent)h='mis-trabajos';
- if(V.view!==h){V.view=h;V.sheet=null;V.detail=null;V.newJob=null;load()}else render()}
-function load(){V.loading=['mis-trabajos','panel'].includes(V.view);render();if(V.loading)setTimeout(()=>{V.loading=false;render()},SIM.slow?3500:700)}
+ if(V.view!==h){V.view=h;V.sheet=null;V.detail=null;V.newJob=null;scrollTo(0,0)}render()}
 addEventListener('hashchange',route);
 
-/* ================= reglas fijas (sin IA, bloquean) ================= */
+/* ================= reglas fijas (bloquean el guardado) ================= */
 function check(d){const j=job(d.id);
  if(d.fin==null)return 'Falta la hora de fin';
  if(d.fin<=d.ini)return 'La hora de fin tiene que ser posterior a la de inicio';
@@ -230,210 +306,280 @@ function check(d){const j=job(d.id);
  if(d.mats.some(m=>!(m.q>0)))return 'Hay un material sin cantidad';
  if(!d.mats.length&&!d.sinMat)return 'Añade el material o marca «No he usado material»';
  return ''}
-
-/* ================= revisión con IA (simulada en el prototipo) ================= */
-function review(d){const j=job(d.id),t=TASK[j.task],b=BOAT[j.boat];
- const hi=d.mats.find(m=>m.q>MAT[m.id].max);
- if(hi)return {st:'aviso',txt:'Cantidad muy alta: '+fmt(hi.q)+' '+MAT[hi.id].u+' de '+MAT[hi.id].n.toLowerCase()+' para un barco de '+fmt(b.e)+' m.',fix:'qty',m:hi.id};
+/* ================= aviso automático (regla fija, no IA): avisa pero deja enviar ================= */
+function aviso(d){const j=job(d.id),t=TASK[j.task],b=BOAT[j.boat];
+ const hi=d.mats.find(m=>MAT[m.id]&&m.q>MAT[m.id].max);
+ if(hi)return {txt:'Cantidad muy alta: '+fmt(hi.q)+' '+mU(hi)+' de '+mN(hi).toLowerCase()+' para un barco de '+fmt(b.e)+' m.',fix:'qty',m:hi.id};
  if(t.key&&!d.mats.some(m=>m.id===t.key)){const k=MAT[t.key].n.toLowerCase();
-  return {st:'aviso',txt:'Falta '+(/^(pintura|cera|lija)/.test(k)?'la ':'el ')+k+'. Has hecho '+t.n.toLowerCase()+(d.mats.length?' y solo has puesto '+d.mats.map(m=>MAT[m.id].n.toLowerCase()).join(', '):' sin material')+'.',fix:'add',m:t.key}}
- return {st:'ok'}}
-function iaSteps(d){const j=job(d.id),t=TASK[j.task],b=BOAT[j.boat],n=d.mats.length;
- return ['Leyendo tu parte del '+j.boat+'…','Comprobando '+(n?n+(n===1?' material':' materiales'):'que no hay material')+' para '+t.n.toLowerCase()+'…','Comparando con la eslora ('+fmt(b.e)+' m) y las '+dur(d.fin-d.ini).replace(' 00 min','')+'…']}
+  return {txt:'Falta '+(/^(pintura|cera|lija)/.test(k)?'la ':'el ')+k+'. Has hecho '+t.n.toLowerCase()+(d.mats.length?' y solo has puesto '+d.mats.map(m=>mN(m).toLowerCase()).join(', '):' sin material')+'.',fix:'add',m:t.key}}
+ return null}
 
 /* ================= acciones del operario ================= */
-function startJob(id){const j=job(id),now=nowR5(),plan=hToMin(j.h);
- V.draft={id,ini:j.parte?j.parte.ini:(j.day===T&&Math.abs(now-plan)<=120?now:plan),fin:j.parte?j.parte.fin:null,mats:j.parte?j.parte.mats.map(m=>({...m})):[],sinMat:j.parte?!!j.parte.sinMat:false,started:!j.parte};
- if(!j.parte&&j.st==='pendiente'){j.st='en curso';save()}go('parte')}
-function saveParte(){const d=V.draft;if(check(d))return;
- if(SIM.off){commit(d,{st:'pendiente'});return}
- V.sheet={k:'proc',step:0,steps:iaSteps(d)};render();
- const tick=()=>{if(!V.sheet||V.sheet.k!=='proc')return;V.sheet.step++;
-  if(V.sheet.step<V.sheet.steps.length){render();setTimeout(tick,800);return}
-  if(SIM.iaErr){V.sheet=null;commit(d,{st:'sinrev'});return}
-  const r=review(d);if(r.st==='aviso'){V.sheet={k:'ia',r};render()}else{V.sheet=null;commit(d,r)}};
- setTimeout(tick,800)}
-function commit(d,ia,conf){const j=job(d.id);
- j.parte={ini:d.ini,fin:d.fin,mats:d.mats.map(m=>({...m})),sinMat:!d.mats.length,ia,conf:!!conf};
- j.st=ia.st==='pendiente'?'pendiente_envio':'enviado';j.val='pend';delete j.dev;save();
- V.sent={id:j.id,ia,conf:!!conf};V.draft=null;V.sheet=null;go('enviado')}
+const myRunning=()=>S.jobs.find(j=>j.op===U.n&&j.st==='en curso'&&j.run!=null);
+async function startClock(id){const j=job(id),r=myRunning();
+ if(r&&r.id!==id){V.sheet={k:'olvido',open:r.id,next:id};render();return}
+ j.st='en curso';j.run=j.day===T?nowMin():hToMin(j.h);render();
+ const ok=await persist(j);toast(ok?'▶ Empezado a las '+hm(j.run)+' · el reloj sigue aunque cierres la app':'Empezado · se enviará al recuperar cobertura')}
+function openParte(id,stopNow){const j=job(id),p=j.parte;
+ let ini=p?p.ini:j.run!=null?j.run:hToMin(j.h),fin=p?p.fin:null;
+ ini=Math.round(ini/5)*5;
+ if(stopNow&&!p){if(j.day===T){fin=Math.max(ini+5,nowR5())}else{fin=Math.max(ini+60,Math.min(17*60,ini+TASK[j.task].lim*60));V.proposed=true}}
+ V.draft={id,ini,fin,mats:p?p.mats.map(m=>({...m})):[],sinMat:p?!!p.sinMat:false};
+ V.proposed=!!(stopNow&&!p&&j.day!==T);go('parte')}
+function saveParte(){const d=V.draft;if(check(d)||V.saving)return;
+ const a=aviso(d);if(a){V.sheet={k:'aviso',r:a};render();return}commit(d,null)}
+async function commit(d,av){const j=job(d.id);
+ j.parte={ini:d.ini,fin:d.fin,mats:d.mats.map(m=>({id:m.id,n:mN(m),u:mU(m),q:m.q,...(m.otro?{otro:true}:{})})),sinMat:!d.mats.length,aviso:av?{txt:av.txt,confirmado:true}:null};
+ j.st='enviado';j.val='pend';j.dev=null;j.run=null;
+ V.saving=true;V.sheet=null;render();
+ const ok=await persist(j);V.saving=false;
+ V.sent={id:j.id,av:!!av,queued:!ok};V.draft=null;go('enviado')}
+
+/* ================= cabecera ================= */
+function paintNet(){const e=$('#net');if(!e)return;const n=pendingIds().length;
+ e.innerHTML=!sb?'<span class="net e">Sin servidor</span>':NET.st==='guardando'?'<span class="net">⟳ <span class="lg">Guardando…</span></span>'
+  :n?`<span class="net w">● ${n} <span class="lg">pendiente${n>1?'s':''} de enviar</span></span>`:NET.st==='carga'?'':'<span class="net">✓ <span class="lg">Guardado</span></span>';
+ $('#offbar').innerHTML=!navigator.onLine?'<div class="off">Sin cobertura · tus partes se guardan en el móvil y se enviarán solos</div>':''}
 
 /* ================= vistas: entrada ================= */
-function vPerfil(){return `<div class="picker"><h1>¿Quién eres?</h1><p class="s" style="margin:-6px 0 4px">Solo la primera vez. La app lo recordará.</p>
+function vPerfil(){return `<div class="picker"><h1>¿Quién eres?</h1><p class="s" style="margin:-6px 0 4px">Solo la primera vez. La app lo recordará en este móvil.</p>
  <div class="lbl">Operario del varadero</div>${OPS.map(n=>`<button class="pp" data-a="pick" data-r="op" data-n="${n}"><b>${n}</b><span class="s">Registrar mis trabajos ›</span></button>`).join('')}
- <div class="lbl">Coordinador de explanada</div><button class="pp" data-a="pick" data-r="co" data-n="${COORD}"><b>${COORD}</b><span class="s">Asignar y revisar ›</span></button></div>`}
+ <div class="lbl">Coordinadora de explanada</div><button class="pp" data-a="pick" data-r="co" data-n="${COORD}"><b>${COORD}</b><span class="s">Asignar y revisar ›</span></button>
+ <p class="s" style="margin-top:20px">Para probar: todos los datos son de ejemplo. <button class="lnk" data-a="resetask">Restablecer datos de ejemplo</button></p></div>`}
+function vError(){return `<div class="op"><div class="card empty"><div class="ic">⚠</div><h2>No se pueden cargar los trabajos</h2><p class="s" style="margin:0">${esc(NET.err||'Comprueba la conexión')}</p><button class="btn" data-a="reload">Reintentar</button></div></div>`}
 
 /* ================= vistas: operario ================= */
+const skOp=()=>`<div class="op" aria-busy="true"><div class="sk" style="height:28px;width:55%"></div><div class="sk" style="width:38%"></div>
+  <div class="card" style="display:grid;gap:10px"><div class="sk" style="width:30%"></div><div class="sk" style="height:26px;width:62%"></div><div class="sk" style="height:52px"></div></div>
+  <div class="card" style="display:grid;gap:8px"><div class="sk" style="width:58%"></div><div class="sk" style="width:34%"></div></div></div>`;
 function vMis(){
- if(V.loading)return `<div class="op" aria-busy="true"><div class="sk" style="height:28px;width:55%"></div><div class="sk" style="width:38%"></div>
-  <div class="card" style="display:grid;gap:10px"><div class="sk" style="width:30%"></div><div class="sk" style="height:26px;width:62%"></div><div class="sk" style="width:48%"></div><div class="sk" style="height:52px"></div></div>
-  <div class="card" style="display:grid;gap:8px"><div class="sk" style="width:58%"></div><div class="sk" style="width:34%"></div></div><div class="card" style="display:grid;gap:8px"><div class="sk" style="width:46%"></div><div class="sk" style="width:40%"></div></div></div>`;
- const mine=SIM.empty?[]:S.jobs.filter(j=>j.op===U.n),today=mine.filter(j=>j.day===T).sort((a,b)=>a.h.localeCompare(b.h));
- const fix=mine.filter(j=>j.st==='corregir'),pend=today.filter(j=>['pendiente','en curso'].includes(j.st)),done=today.filter(j=>['enviado','pendiente_envio'].includes(j.st));
- const head=`<div class="hello"><h1>Hola, ${esc(U.n)}</h1><p>${esc(dlabel(T))[0].toUpperCase()+esc(dlabel(T)).slice(1)} · ${today.length?(pend.length?'te quedan '+pend.length+(pend.length===1?' trabajo':' trabajos'):'todo registrado'):'sin trabajos asignados'}</p>
-  ${today.length?`<div class="prog" aria-hidden="true"><i style="width:${done.length/today.length*100}%"></i></div><p class="s">${done.length} de ${today.length} registrados hoy</p>`:''}</div>`;
- const call=`<div class="call"><span class="s">¿Algo no cuadra?</span><span>☎ Llamar al coordinador · <b>600 000 000</b></span><button class="lnk" data-a="logout">Cambiar perfil</button></div>`;
- if(!today.length&&!fix.length)return `<div class="op">${head}<div class="card empty"><div class="ic">📋</div><h2>Hoy no tienes trabajos asignados</h2><p class="s" style="margin:0">Cuando el coordinador te asigne uno, aparecerá aquí.</p></div>${call}</div>`;
- const fixC=fix.map(j=>`<button class="job fix" data-a="start" data-id="${j.id}"><span class="tag err">⚠ Corregir · de ${esc(j.day===T?'hoy':dlabel(j.day))}</span><span class="t">${esc(j.boat)}</span><span>${esc(TASK[j.task].n)}</span><span class="s">Devuelto: ${esc(j.dev.motivo)}${j.dev.txt?' · '+esc(j.dev.txt):''}</span></button>`).join('');
- const nx=pend[0];
- const next=nx?`<div class="job next"><span class="tag">${nx.st==='en curso'?'EN CURSO':'SIGUIENTE · '+esc(nx.h)}</span><span class="t">${esc(nx.boat)}</span><span>${esc(TASK[nx.task].n)} · ${esc(BOAT[nx.boat].p)}</span>
-  <button class="btn big full" style="margin-top:10px" data-a="start" data-id="${nx.id}">${nx.st==='en curso'?'Seguir con el parte':'▶ Empezar'}</button></div>`
-  :`<div class="card empty"><div class="ic" style="color:var(--verde)">✓</div><h2>Todo registrado hoy</h2><p class="s" style="margin:0">Has registrado tus ${done.length} trabajos. Buen día.</p></div>`;
- const rest=pend.slice(1).map(j=>`<button class="job" data-a="start" data-id="${j.id}"><span class="row"><span class="t">${esc(j.boat)}</span><b>${esc(j.h)}</b></span><span class="s">${esc(TASK[j.task].n)} · ${esc(BOAT[j.boat].p)}</span></button>`).join('');
- const hech=done.map(j=>`<div class="job"><span class="row"><span class="t">${esc(j.boat)}</span>${j.st==='pendiente_envio'?'<span class="tag av">Pendiente de enviar</span>':j.parte.ia.st==='aviso'?'<span class="tag av">Enviado con aviso</span>':'<span class="tag ok">✓ Enviado</span>'}</span><span class="s">${esc(TASK[j.task].n)} · ${hm(j.parte.ini)}–${hm(j.parte.fin)}</span></div>`).join('');
- return `<div class="op">${head}${fixC}${next}${rest?`<div class="lbl">Después</div>${rest}`:''}${hech?`<div class="lbl">Hechos</div>${hech}`:''}${call}</div>`}
+ if(V.loading)return skOp();
+ const mine=S.jobs.filter(j=>j.op===U.n),today=mine.filter(j=>j.day===T).sort((a,b)=>a.h.localeCompare(b.h));
+ const fix=mine.filter(j=>j.st==='corregir'),olv=mine.filter(j=>j.st==='en curso'&&j.day<T);
+ const run=mine.find(j=>j.st==='en curso'&&j.day===T&&j.run!=null);
+ const pend=today.filter(j=>j.st==='pendiente'||(j.st==='en curso'&&j!==run)),done=today.filter(j=>j.st==='enviado');
+ const head=`<div class="hello"><h1>Hola, ${esc(U.n)}</h1><p>${cap(dlabel(T))} · ${today.length?(pend.length+(run?1:0)?'te quedan '+(pend.length+(run?1:0))+(pend.length+(run?1:0)===1?' trabajo':' trabajos'):'todo registrado'):'sin trabajos asignados'}</p>
+  ${today.length?`<div class="prog" aria-hidden="true"><i style="width:${done.length/today.length*100}%"></i></div><p class="s" style="margin:4px 0 0">${done.length} de ${today.length} registrados hoy</p>`:''}</div>`;
+ const call=`<div class="call"><span class="s">¿Algo no cuadra?</span><span>☎ Llamar a la coordinadora · <b>600 000 000</b></span></div>`;
+ const olvC=olv.map(j=>`<button class="job fix" data-a="stop" data-id="${j.id}"><span class="tag err">⚠ Sin terminar · de ${esc(dlabel(j.day))}</span><span class="t">${esc(j.boat)}</span><span>${esc(TASK[j.task].n)} · empezado a las ${hm(j.run)}</span><span class="s" style="color:var(--rojo)">Toca para poner la hora de fin y cerrarlo</span></button>`).join('');
+ const fixC=fix.map(j=>`<button class="job fix" data-a="open" data-id="${j.id}"><span class="tag err">⚠ Corregir · de ${esc(j.day===T?'hoy':dlabel(j.day))}</span><span class="t">${esc(j.boat)}</span><span>${esc(TASK[j.task].n)}</span><span class="s">Devuelto: ${esc(j.dev?.motivo)}${j.dev?.txt?' · '+esc(j.dev.txt):''}</span></button>`).join('');
+ let main='';
+ if(run){const el=Math.max(0,nowMin()-run.run),lim=TASK[run.task].lim*60,late=el>lim;
+  main=`<div class="run" aria-live="off"><span class="lab"><i aria-hidden="true"></i>En curso</span><span class="t">${esc(run.boat)}</span><span class="d">${esc(TASK[run.task].n)} · ${esc(BOAT[run.boat].p)}</span>
+   <span class="clk" id="clk">${Math.floor(el/60)}:${pad(el%60)}<small>h · desde las ${hm(run.run)}</small></span>
+   ${late?`<div class="late">Llevas más de ${TASK[run.task].lim} h. ¿Te olvidaste de terminar?</div>`:''}
+   <button class="btn big full" data-a="stop" data-id="${run.id}">■ Terminar y registrar</button></div>`}
+ else if(pend[0]){const nx=pend[0];
+  main=`<div class="job next"><span class="tag">SIGUIENTE · ${esc(nx.h)}</span><span class="t">${esc(nx.boat)}</span><span>${esc(TASK[nx.task].n)} · ${esc(BOAT[nx.boat].p)}</span>
+  <button class="btn big full" style="margin-top:10px" data-a="startc" data-id="${nx.id}">▶ Empezar</button>
+  <button class="lnk" data-a="open" data-id="${nx.id}" style="justify-self:center">Ya lo terminé · registrar las horas</button></div>`}
+ else if(today.length)main=`<div class="card empty"><div class="ic" style="color:var(--verde)">✓</div><h2>Todo registrado hoy</h2><p class="s" style="margin:0">Has registrado tus ${done.length} trabajos. Buen día.</p></div>`;
+ const restL=run?pend:pend.slice(1);
+ const rest=restL.map(j=>`<div class="job"><span class="row"><span class="t">${esc(j.boat)}</span><b>${esc(j.h)}</b></span><span class="s">${esc(TASK[j.task].n)} · ${esc(BOAT[j.boat].p)}</span>
+   <button class="btn sec sm" style="justify-self:start;margin-top:6px" data-a="startc" data-id="${j.id}">▶ Empezar</button></div>`).join('');
+ const hech=done.map(j=>`<div class="job"><span class="row"><span class="t">${esc(j.boat)}</span>${Q[j.id]?'<span class="tag av">Pendiente de enviar</span>':j.parte?.aviso?'<span class="tag av">Enviado con aviso</span>':j.val==='ok'||j.val==='admin'?'<span class="tag ok">✓ Validado</span>':'<span class="tag ok">✓ Enviado</span>'}</span><span class="s">${esc(TASK[j.task].n)} · ${hm(j.parte.ini)}–${hm(j.parte.fin)}</span></div>`).join('');
+ if(!today.length&&!fix.length&&!olv.length)return `<div class="op">${head}<div class="card empty"><div class="ic">📋</div><h2>Hoy no tienes trabajos asignados</h2><p class="s" style="margin:0">Cuando la coordinadora te asigne uno, aparecerá aquí.</p></div>${call}</div>`;
+ return `<div class="op">${head}${olvC}${fixC}${main}${rest?`<div class="lbl">Después</div>${rest}`:''}${hech?`<div class="lbl">Hechos</div>${hech}`:''}${call}</div>`}
 
-function vParte(){const d=V.draft,j=job(d.id),t=TASK[j.task],e=check(d);
- const mats=d.mats.map((m,i)=>{const M=MAT[m.id];return `<div class="ml"><span><b>${esc(M.n)}</b><span class="s" style="display:block">en ${M.u==='L'?'litros':M.u==='kg'?'kilos':'unidades'}</span></span>
-  <span class="q"><button class="pm" data-a="mq" data-i="${i}" data-v="-1" aria-label="Menos ${esc(M.n)}">−</button><b>${fmt(m.q)} ${M.u}</b><button class="pm" data-a="mq" data-i="${i}" data-v="1" aria-label="Más ${esc(M.n)}">+</button></span>
-  <button class="lnk" data-a="mrm" data-i="${i}" style="grid-column:1/-1;justify-self:start">Quitar</button></div>`}).join('');
+function vParte(){const d=V.draft,j=job(d.id);if(!j)return '';const t=TASK[j.task],e=check(d);
+ const have=d.mats.map(m=>m.id);
+ const hab=t.hab.filter(([id])=>!have.includes(id));
+ const mats=d.mats.map((m,i)=>`<div class="ml"><span><b>${esc(mN(m))}</b>${m.otro?' <span class="tag av">Fuera de la lista</span>':''}<span class="s" style="display:block">en ${mU(m)==='L'?'litros':mU(m)==='kg'?'kilos':'unidades'}</span></span>
+  <span class="q"><button class="pm" data-a="mq" data-i="${i}" data-v="-1" aria-label="Menos ${esc(mN(m))}">−</button><b>${fmt(m.q)} ${esc(mU(m))}</b><button class="pm" data-a="mq" data-i="${i}" data-v="1" aria-label="Más ${esc(mN(m))}">+</button></span>
+  <button class="lnk" data-a="mrm" data-i="${i}" style="grid-column:1/-1;justify-self:start">Quitar</button></div>`).join('');
  return `<div class="op"><button class="back" data-a="back">← Mis trabajos</button>
- ${j.dev?`<div class="err">Devuelto por el coordinador: ${esc(j.dev.motivo)}${j.dev.txt?' · '+esc(j.dev.txt):''}</div>`:''}
- <div><h1>${esc(j.boat)}</h1><p class="s" style="margin:0;font-size:16px">${esc(t.n)} · ${esc(BOAT[j.boat].p)} · ${fmt(BOAT[j.boat].e)} m</p></div>
+ ${j.dev?`<div class="err">Devuelto por la coordinadora: ${esc(j.dev.motivo)}${j.dev.txt?' · '+esc(j.dev.txt):''}</div>`:''}
+ <div><h1>${esc(j.boat)}</h1><p class="s" style="margin:0;font-size:17px">${esc(t.n)} · ${esc(BOAT[j.boat].p)} · ${fmt(BOAT[j.boat].e)} m</p></div>
  <section class="blk"><h2>1 · Horas <span class="s">${esc(j.day===T?'hoy':dlabel(j.day))}</span></h2>
+  ${V.proposed?`<div class="note">Hora de fin propuesta. Ajústala con + y − si no es la real.</div>`:''}
   <div class="step"><span>Inicio</span><button class="pm" data-a="hstep" data-f="ini" data-v="-5" aria-label="Inicio 5 minutos antes">−</button><b>${hm(d.ini)}</b><button class="pm" data-a="hstep" data-f="ini" data-v="5" aria-label="Inicio 5 minutos después">+</button></div>
   <div class="step"><span>Fin&nbsp;&nbsp;&nbsp;</span><button class="pm" data-a="hstep" data-f="fin" data-v="-5" aria-label="Fin 5 minutos antes" ${d.fin==null?'disabled':''}>−</button><b>${hm(d.fin)}</b><button class="pm" data-a="hstep" data-f="fin" data-v="5" aria-label="Fin 5 minutos después" ${d.fin==null?'disabled':''}>+</button></div>
   ${d.fin==null?`<button class="btn sec full" data-a="finish">■ Terminar ahora</button>`:''}
   <div class="tot"><span>Total</span><b>${d.fin!=null&&d.fin>d.ini?dur(d.fin-d.ini):'—'}</b></div></section>
- <section class="blk mat"><h2>2 · ¿Qué material has usado?</h2>${mats}
-  <button class="btn ${d.mats.length?'sec':''} full" data-a="addmat">+ Añadir material</button>
+ <section class="blk mat"><h2>2 · ¿Qué material has usado?</h2>
+  ${hab.length?`<div><div class="s" style="margin-bottom:6px">Lo habitual en ${esc(t.n.toLowerCase())} · un toque para añadir</div><div class="hab">${hab.map(([id,q])=>`<button class="hb" data-a="hab" data-m="${id}" data-q="${q}">+ ${esc(MAT[id].n)} · ${fmt(q)} ${MAT[id].u}</button>`).join('')}</div></div>`:''}
+  ${mats}
+  <button class="btn ${d.mats.length?'sec':''} full" data-a="addmat">+ Otro material</button>
   ${d.mats.length?'':`<label class="chk"><input type="checkbox" data-a="sinmat" ${d.sinMat?'checked':''}> No he usado material</label>`}</section></div>
- <div class="bar"><div class="in">${e?`<div class="why">${esc(e)}</div>`:''}<button class="btn big full" data-a="save" ${e?'disabled':''}>Guardar parte</button></div></div>`}
+ <div class="bar"><div class="in">${e?`<div class="why">${esc(e)}</div>`:''}<button class="btn big full" data-a="save" ${e||V.saving?'disabled':''} aria-busy="${V.saving}">${V.saving?'<span class="spin" aria-hidden="true"></span> Guardando…':'Guardar parte'}</button></div></div>`}
 
-function vEnviado(){const s=V.sent,j=job(s.id),p=j.parte,st=s.ia.st;
- const nx=S.jobs.filter(x=>x.op===U.n&&x.day===T&&['pendiente','en curso'].includes(x.st)).sort((a,b)=>a.h.localeCompare(b.h))[0];
- const [ic,tit,sub]=st==='pendiente'?['av','Guardado en el móvil','Sin cobertura: se enviará solo cuando vuelva. La revisión automática se hará entonces.']
-  :st==='sinrev'?['av','Parte enviado','La revisión automática no ha respondido. Lo revisará el coordinador.']
-  :s.conf?['av','Parte enviado con aviso','El coordinador verá el aviso y decidirá.']:['','Parte enviado','Revisado sin avisos.'];
- return `<div class="op"><div class="done"><div class="ic ${ic}">${ic?'!':'✓'}</div><h1>${tit}</h1><p class="s" style="margin:0;font-size:16px">${sub}</p>
+function vEnviado(){const s=V.sent,j=job(s.id);if(!j)return '';const p=j.parte;
+ const nx=S.jobs.filter(x=>x.op===U.n&&x.day===T&&x.st==='pendiente').sort((a,b)=>a.h.localeCompare(b.h))[0];
+ const [ic,tit,sub]=s.queued?['av','Guardado en el móvil','No hay conexión con el servidor. Se enviará solo cuando vuelva; no hace falta repetirlo.']
+  :s.av?['av','Parte enviado con aviso','Laura verá el aviso y decidirá.']:['','Parte enviado','Laura ya lo tiene para validar.'];
+ return `<div class="op"><div class="done"><div class="ic ${ic}">${ic?'!':'✓'}</div><h1>${tit}</h1><p class="s" style="margin:0;font-size:17px">${sub}</p>
  <div class="card sum"><div><span>Barco</span><b>${esc(j.boat)}</b></div><div><span>Trabajo</span><b>${esc(TASK[j.task].n)}</b></div><div><span>Horas</span><b>${hm(p.ini)}–${hm(p.fin)} · ${dur(p.fin-p.ini)}</b></div>
-  <div><span>Material</span><b style="text-align:right">${p.mats.length?p.mats.map(m=>esc(MAT[m.id].n)+' · '+fmt(m.q)+' '+MAT[m.id].u).join('<br>'):'Sin material'}</b></div></div>
- ${nx?`<button class="btn big full" data-a="start" data-id="${nx.id}">▶ Empezar siguiente: ${esc(nx.boat)}</button>`:''}
+  <div><span>Material</span><b style="text-align:right">${p.mats.length?p.mats.map(m=>esc(mN(m))+' · '+fmt(m.q)+' '+esc(mU(m))).join('<br>'):'Sin material'}</b></div></div>
+ ${nx?`<button class="btn big full" data-a="startc" data-id="${nx.id}">▶ Empezar siguiente: ${esc(nx.boat)}</button>`:''}
  <button class="btn sec full" data-a="back">Volver a mis trabajos</button></div></div>`}
 
 /* ================= paneles inferiores ================= */
 function vSheet(){const s=V.sheet;if(!s)return '';
- if(s.k==='proc')return `<div class="scrim"><div class="sheet" role="dialog" aria-label="Revisando el parte"><div class="proc"><div class="spin" aria-hidden="true"></div><h2>Revisando tu parte…</h2>
-  <div class="steps">${s.steps.map((x,i)=>`<div class="${i<s.step?'d':i===s.step?'c':'s'}">${i<s.step?'✓':i===s.step?'›':'·'} ${esc(x)}</div>`).join('')}</div>
-  <button class="btn sec" data-a="iacancel">Cancelar y enviar sin revisar</button></div></div></div>`;
- if(s.k==='ia'){const r=s.r;return `<div class="scrim"><div class="sheet ia" role="dialog" aria-label="Aviso de la revisión"><div class="fact">⚠ ${esc(r.txt.split('. ')[0])}${r.txt.includes('. ')?'':''}</div>
-  ${r.txt.includes('. ')?`<p style="margin:0">${esc(r.txt.split('. ').slice(1).join('. '))}</p>`:''}
-  ${r.fix==='add'?`<button class="btn big full" data-a="iaadd">+ Añadir ${esc(MAT[r.m].n.toLowerCase())}</button><button class="btn sec full" data-a="iasend">No he usado ${esc(MAT[r.m].n.toLowerCase())}, enviar</button>`
-   :`<button class="btn big full" data-a="iaback">Corregir la cantidad</button><button class="btn sec full" data-a="iasend">La cantidad es correcta, enviar</button>`}
-  <div class="ialbl">✦ Aviso automático (IA) · puede equivocarse. Si envías así, lo verá el coordinador.</div></div></div>`}
- if(s.k==='mat'){const j=job(V.draft.id),t=TASK[j.task],have=V.draft.mats.map(m=>m.id);
+ if(s.k==='busy')return `<div class="scrim"><div class="sheet" role="dialog" aria-label="${esc(s.txt)}" style="justify-items:center;padding:30px"><span class="spin" style="width:32px;height:32px"></span><b>${esc(s.txt)}</b></div></div>`;
+ if(s.k==='aviso'){const r=s.r,[a,...b]=r.txt.split('. ');
+  return `<div class="scrim"><div class="sheet avs" role="dialog" aria-label="Aviso automático"><div class="fact">⚠ ${esc(a)}${b.length?'.':''}</div>${b.length?`<p style="margin:0;font-size:17px">${esc(b.join('. '))}</p>`:''}
+  ${r.fix==='add'?`<button class="btn big full" data-a="avadd">+ Añadir ${esc(MAT[r.m].n.toLowerCase())}</button><button class="btn sec full" data-a="avsend">No he usado ${esc(MAT[r.m].n.toLowerCase())}, enviar</button>`
+   :`<button class="btn big full" data-a="close">Corregir la cantidad</button><button class="btn sec full" data-a="avsend">La cantidad es correcta, enviar</button>`}
+  <div class="avlbl">Aviso automático: comprobación fija del material de la tarea. Si envías así, lo verá la coordinadora.</div></div></div>`}
+ if(s.k==='olvido'){const o=job(s.open),n=job(s.next);
+  return `<div class="scrim" data-a="close"><div class="sheet avs" role="dialog" aria-label="Trabajo sin terminar" data-stop="1"><div class="fact">¿Has terminado el ${esc(o.boat)}?</div>
+  <p style="margin:0;font-size:17px">Sigue en marcha desde las ${hm(o.run)}. Ciérralo antes de empezar ${esc(n.boat)}.</p>
+  <button class="btn big full" data-a="stop" data-id="${o.id}">Sí, poner la hora de fin</button><button class="btn sec full" data-a="close">No, sigo con el ${esc(o.boat)}</button></div></div>`}
+ if(s.k==='reset')return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-label="Restablecer datos" data-stop="1"><h2>¿Restablecer los datos de ejemplo?</h2>
+  <p style="margin:0">Se borran todos los partes y trabajos guardados y se cargan los de ejemplo para hoy. Afecta a todos los que usen la app.</p>
+  <button class="btn big full rojo" data-a="reset">Sí, restablecer</button><button class="btn sec full" data-a="close">Cancelar</button></div></div>`;
+ if(s.k==='mat'){const j=job(V.draft.id),t=TASK[j.task],have=V.draft.mats.map(m=>m.id),o=s.o;
   return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-label="Añadir material" data-stop="1"><h2>Material para ${esc(t.n.toLowerCase())}</h2><p class="s" style="margin:-6px 0 0">Toca para añadir. La cantidad se ajusta con + y −.</p>
   <div class="cat">${t.mats.map(id=>`<button class="ci ${have.includes(id)?'on':''}" data-a="pickmat" data-m="${id}"><span><b>${esc(MAT[id].n)}</b> <span class="s">· ${MAT[id].u}</span></span><span>${have.includes(id)?'✓ Añadido':'+'}</span></button>`).join('')}</div>
+  ${o?`<div class="otro"><b>Material que no está en la lista</b><label class="f">Nombre<input id="otn" value="${esc(o.n)}" data-a="otn" placeholder="Ej.: grasa de silicona" autocomplete="off"></label>
+   <div class="f">Unidad<div class="seg">${['ud.','L','kg'].map(u=>`<button data-a="otu" data-u="${u}" class="${o.u===u?'on':''}">${u==='ud.'?'Unidades':u==='L'?'Litros':'Kilos'}</button>`).join('')}</div></div>
+   <div class="step" style="grid-template-columns:auto 56px 1fr 56px"><span>Cantidad</span><button class="pm" data-a="otq" data-v="-1" aria-label="Menos">−</button><b>${fmt(o.q)} ${o.u}</b><button class="pm" data-a="otq" data-v="1" aria-label="Más">+</button></div>
+   <button class="btn full" data-a="otadd" ${o.n.trim()&&o.q>0?'':'disabled'}>Añadir «${esc(o.n.trim()||'…')}»</button><span class="s">La coordinadora lo verá marcado como fuera de la lista.</span></div>`
+   :`<button class="btn sec full" data-a="otro">¿No está en la lista? Añadir otro material</button>`}
   <button class="btn full" data-a="close">Listo</button></div></div>`}
  return ''}
 
-/* ================= vistas: coordinador ================= */
-const inc=()=>S.jobs.filter(j=>j.parte&&j.st==='enviado'&&j.val==='pend'&&(j.parte.ia.st!=='ok'));
-const ok2=()=>S.jobs.filter(j=>j.parte&&j.st==='enviado'&&j.val==='pend'&&j.parte.ia.st==='ok');
+/* ================= vistas: coordinadora ================= */
 const pend=()=>S.jobs.filter(j=>j.parte&&j.st==='enviado'&&j.val==='pend');
+const conAviso=j=>!!j.parte?.aviso||j.parte?.mats?.some(m=>m.otro);
 const fact=()=>S.jobs.filter(j=>j.val==='ok');
-function coShell(body){const n=inc().length,nav=[['panel','Panel del día','◉'],['validar','Partes por validar','✓'],['asignacion','Asignación de horas','☰'],['cierre','Cierre','€']];
- return `<div class="co"><nav class="nav" aria-label="Secciones">${nav.map(([k,l,ic])=>`<a href="#${k}" class="${V.view===k?'on':''}"><span class="ic" aria-hidden="true">${ic}</span><span>${l}</span>${k==='validar'&&n?`<span class="cnt">${n}</span>`:''}</a>`).join('')}
- <div class="sw"><button class="lnk" data-a="logout">Cambiar perfil</button></div></nav><div class="main">${body}<p class="swm"><button class="lnk" data-a="logout">Cambiar perfil</button></p></div></div>`}
-function vPanel(){
- if(V.loading)return coShell(`<div class="sk" style="height:30px;width:40%"></div><div class="kp">${'<div class="card" style="display:grid;gap:8px"><div class="sk" style="height:34px;width:30%"></div><div class="sk" style="width:70%"></div></div>'.repeat(3)}</div><div class="card" style="display:grid;gap:8px"><div class="sk" style="width:26%"></div><div class="sk" style="width:84%"></div><div class="sk" style="width:66%"></div></div>`);
- const td=S.jobs.filter(j=>j.day===T),sinEmp=td.filter(j=>j.st==='pendiente'),I=inc(),F=fact(),hrs=td.filter(j=>j.parte).reduce((a,j)=>a+(j.parte.fin-j.parte.ini),0);
- const ai=SIM.iaErr?`<div class="aisum"><h2>Resumen del día</h2><p style="margin:0">El resumen automático no está disponible ahora. Los datos de abajo son los reales del día.</p><button class="btn sec sm" data-a="retry" style="justify-self:start">Reintentar</button></div>`
-  :`<div class="aisum"><h2>Resumen del día</h2><ul>${[I.length?`${I.length} ${I.length===1?'parte necesita':'partes necesitan'} tu revisión: ${I.map(j=>esc(j.boat)+(j.parte.ia.st==='sinrev'?' (sin revisar)':' (material)')).join(', ')}.`:'Ningún parte con aviso.',
-   `${td.length-sinEmp.length} de ${td.length} trabajos de hoy empezados o registrados · ${dur(hrs).replace(' 00 min','')} registradas.`,sinEmp.length?`Sin empezar: ${sinEmp.map(j=>esc(j.boat)+' ('+esc(j.op)+', '+esc(j.h)+')').join(', ')}.`:'',F.length?`${F.length} ${F.length===1?'trabajo validado listo':'trabajos validados listos'} para el cierre.`:''].filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>
-   <span class="s">✦ Generado por IA (simulado en el prototipo) · revisa los datos antes de decidir</span></div>`;
- return coShell(`<div class="hd"><div><h1>Panel del día</h1><p class="s" style="margin:0">${esc(dlabel(T))}</p></div><a class="btn" href="#validar">Partes por validar${pend().length?' ('+pend().length+')':''}</a></div>
- <div class="kp"><a class="kc r" href="#validar" style="text-decoration:none"><span class="n">${I.length}</span><span>partes con aviso por validar</span></a><a class="kc g" href="#cierre" style="text-decoration:none"><span class="n">${F.length}</span><span>validados, listos para el cierre</span></a><a class="kc b" href="#asignacion" style="text-decoration:none"><span class="n">${sinEmp.length}</span><span>trabajos sin empezar hoy</span></a></div>
- ${ai}
- <h2>Operarios hoy</h2><div class="list">${OPS.map(op=>{const L=td.filter(j=>j.op===op),m=L.filter(j=>j.parte).reduce((a,j)=>a+(j.parte.fin-j.parte.ini),0),run=L.some(j=>j.st==='en curso'),av=L.filter(j=>j.parte&&j.parte.ia.st!=='ok'&&j.val==='pend').length;
-  const st=!L.length?['','Sin trabajos hoy']:m>=480?['ok','Completo']:run?['av','En curso']:m?['av','Incompleto']:['err','Sin registrar todavía'];
-  return `<div class="li"><span><span class="t">${op}</span> <span class="s">· ${dur(m).replace(' 00 min','')} de 8 h · ${L.length} ${L.length===1?'trabajo':'trabajos'}${av?' · '+av+' con aviso':''}</span></span><span class="tag ${st[0]}">${st[1]}</span></div>`}).join('')}</div>`)}
+const olvAll=()=>S.jobs.filter(j=>j.st==='en curso'&&(j.day<T||(j.run!=null&&nowMin()-j.run>TASK[j.task].lim*60)));
+function coShell(body){const n=pend().length,nav=[['panel','Panel del día','◉'],['validar','Partes por validar','✓'],['asignacion','Asignación','☰'],['cierre','Cierre','€']];
+ return `<div class="co"><nav class="nav" aria-label="Secciones">${nav.map(([k,l,ic])=>`<a href="#${k}" class="${V.view===k?'on':''}"><span class="ic" aria-hidden="true">${ic}</span><span>${l}</span>${k==='validar'&&n?`<span class="cnt" aria-label="${n} por validar">${n}</span>`:''}</a>`).join('')}
+ </nav><div class="main">${body}</div></div>`}
+const skCo=()=>coShell(`<div class="sk" style="height:30px;width:40%"></div><div class="hero"><div class="card" style="display:grid;gap:10px"><div class="sk" style="width:30%"></div><div class="sk" style="height:56px;width:20%"></div><div class="sk" style="width:60%"></div></div><div class="card" style="display:grid;gap:10px"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>`);
+function vAI(){const r=RES,d=r.data;
+ const lbl=`<span class="ailbl"><span class="tag">✦ Generado por IA</span>${d?`${esc(d.modelo||'Claude')} · ${new Date(d.generado).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`:''} · puede equivocarse, comprueba los partes antes de decidir</span>`;
+ let body;
+ if(r.st==='gen')body=`<div style="display:flex;gap:10px;align-items:center"><span class="spin" aria-hidden="true"></span><span>Leyendo los ${S.jobs.filter(j=>j.day===T).length} trabajos de hoy…</span></div><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div>`;
+ else if(r.st==='error')body=`<p style="margin:0">No se ha podido generar el resumen ahora. Los datos de esta pantalla son los reales del día.</p><span class="s">${esc(r.err)}</span>`;
+ else if(d)body=`${d.texto.atencion?.length?`<div class="att"><b class="s" style="text-transform:uppercase;letter-spacing:.05em">Mira primero</b>${d.texto.atencion.map(a=>{const jj=pend().find(x=>x.boat===a.barco);return `<button ${jj?`data-a="detail" data-id="${jj.id}"`:'disabled'}><b>${esc(a.barco)}</b><span>${esc(a.motivo)}</span></button>`}).join('')}</div>`:''}
+   <ul>${(d.texto.puntos||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`;
+ else body=`<p style="margin:0" class="s">La IA lee los partes de hoy y te dice por dónde empezar: notas de devolución, material fuera de la lista, trabajos sin cerrar y lo que una regla no detecta.</p>`;
+ const btn=r.st==='gen'?'':`<button class="btn ${d?'sec':''} sm" data-a="genres">${r.st==='error'?'Reintentar':d?'Actualizar':'Generar resumen'}</button>`;
+ return `<section class="aisum" aria-live="polite"><div class="aihd"><h2>Resumen del día</h2>${btn}</div>${body}${d||r.st==='gen'?lbl:''}</section>`}
+function vPanel(){if(V.loading)return skCo();
+ const td=S.jobs.filter(j=>j.day===T),sinEmp=td.filter(j=>j.st==='pendiente'),P=pend(),A=P.filter(conAviso),F=fact(),O=olvAll();
+ const nOtro=P.filter(j=>j.parte.mats.some(m=>m.otro)).length,nAv=P.filter(j=>j.parte.aviso).length;
+ return coShell(`<div class="hd"><div><h1>Panel del día</h1><p class="s" style="margin:0">${cap(dlabel(T))}</p></div></div>
+ <div class="hero">
+  <div class="hm ${P.length?'':'zero'}"><span class="lab">Partes por validar</span>
+   <div class="big"><span class="n">${P.length}</span><span>${P.length?(A.length?`de ellos, <b>${A.length} con aviso</b>`:'todos sin avisos'):'Nada pendiente'}</span></div>
+   ${A.length?`<div class="brk">${nAv?`<span class="tag av">⚠ ${nAv} aviso automático</span>`:''}${nOtro?`<span class="tag av">${nOtro} con material fuera de lista</span>`:''}</div>`:''}
+   ${P.length?`<a class="btn" href="#validar">Revisar partes por validar →</a>`:''}</div>
+  <div class="sec2">
+   <a href="#asignacion" class="${O.length?'warn':''}"><span>Trabajos sin terminar<br><span class="s">${O.length?O.map(j=>esc(j.boat)+' ('+esc(j.op)+')').join(', '):'Ninguno'}</span></span><span class="n">${O.length}</span></a>
+   <a href="#asignacion"><span>Sin empezar hoy</span><span class="n">${sinEmp.length}</span></a>
+   <a href="#cierre"><span>Validados para el cierre</span><span class="n">${F.length}</span></a></div></div>
+ ${vAI()}
+ <h2>Operarios hoy</h2><div class="list">${OPS.map(op=>{const L=td.filter(j=>j.op===op),m=L.filter(j=>j.parte).reduce((a,j)=>a+(j.parte.fin-j.parte.ini),0),
+   r=L.find(j=>j.st==='en curso'&&j.run!=null),rm=r?Math.max(0,nowMin()-r.run):0,av=L.filter(j=>j.val==='pend'&&conAviso(j)).length,ol=S.jobs.filter(j=>j.op===op&&j.st==='en curso'&&j.day<T).length;
+  const st=ol?['err','Trabajo de ayer sin cerrar']:!L.length?['','Sin trabajos hoy']:m>=480?['ok','Completo']:r?['av','En curso · '+esc(r.boat)]:m?['av','Incompleto']:['err','Sin registrar todavía'];
+  return `<div class="li"><span><span class="t">${op}</span> <span class="s">· ${durC(m)} registradas de 8 h${r?' + '+durC(rm)+' en curso':''} · ${L.length} ${L.length===1?'trabajo':'trabajos'}${av?' · '+av+' con aviso':''}</span></span><span class="tag ${st[0]}">${st[1]}</span>
+   <span class="hb2" aria-hidden="true"><i style="width:${Math.min(100,m/4.8)}%"></i><i class="r" style="width:${Math.min(100-Math.min(100,m/4.8),rm/4.8)}%"></i></span></div>`}).join('')}</div>`)}
 const liP=j=>`<button class="li" data-a="detail" data-id="${j.id}"><span><span class="t">${esc(j.boat)}</span> <span class="s">· ${esc(TASK[j.task].n)} · ${esc(j.op)}</span><br><span class="s">${esc(j.day===T?'Hoy':dlabel(j.day))} · ${hm(j.parte.ini)}–${hm(j.parte.fin)} · ${j.parte.mats.length} material${j.parte.mats.length===1?'':'es'}</span></span>
- <span>${j.parte.ia.st==='aviso'?'<span class="tag av">⚠ Aviso IA</span>':j.parte.ia.st==='sinrev'?'<span class="tag av">Sin revisar</span>':'<span class="tag ok">Sin avisos</span>'}</span></button>`;
-function vAsig(){const td=S.jobs.filter(j=>j.day===T||j.day>T).sort((a,b)=>(a.day+a.h).localeCompare(b.day+b.h));
- const stTag=j=>j.st==='pendiente'?'<span class="tag">Pendiente</span>':j.st==='en curso'?'<span class="tag av">En curso</span>':j.st==='corregir'?'<span class="tag err">A corregir</span>':'<span class="tag ok">Registrado</span>';
- return coShell(`<div class="hd"><div><h1>Asignación de horas</h1><p class="s" style="margin:0">Hoy y próximos días, por operario · versión simplificada del planificador</p></div><button class="btn" data-a="newjob">+ Nuevo trabajo</button></div>
+ <span style="display:grid;gap:4px;justify-items:end">${j.parte.aviso?'<span class="tag av">⚠ Aviso automático</span>':''}${j.parte.mats.some(m=>m.otro)?'<span class="tag av">Material fuera de lista</span>':''}${conAviso(j)?'':'<span class="tag ok">Sin avisos</span>'}</span></button>`;
+function vAsig(){const td=S.jobs.filter(j=>j.day>=T||j.st==='en curso'||j.st==='corregir').sort((a,b)=>(a.day+a.h).localeCompare(b.day+b.h));
+ const stTag=j=>j.st==='pendiente'?'<span class="tag">Pendiente</span>':j.st==='en curso'?(j.day<T?'<span class="tag err">Sin terminar</span>':'<span class="tag av">En curso</span>'):j.st==='corregir'?'<span class="tag err">A corregir</span>':'<span class="tag ok">Registrado</span>';
+ return coShell(`<div class="hd"><div><h1>Asignación</h1><p class="s" style="margin:0">Hoy y próximos días, por operario</p></div><button class="btn" data-a="newjob">+ Nuevo trabajo</button></div>
  <div class="cols">${OPS.map(op=>{const L=td.filter(j=>j.op===op);return `<div class="col"><h2>${op} <span class="s">${L.length}</span></h2>
-  ${L.map(j=>`<div class="aj"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(j.boat)}</b>${stTag(j)}</div><span class="s">${esc(TASK[j.task].n)} · ${esc(j.day===T?'hoy':dlabel(j.day))} ${esc(j.h)}</span>
+  ${L.map(j=>`<div class="aj"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(j.boat)}</b>${stTag(j)}</div><span class="s">${esc(TASK[j.task].n)} · ${esc(j.day===T?'hoy':dlabel(j.day))} ${esc(j.h)}${j.st==='en curso'&&j.run!=null?' · empezado '+hm(j.run):''}</span>
    ${j.st==='pendiente'?`<select data-a="reasig" data-id="${j.id}" aria-label="Reasignar ${esc(j.boat)}">${OPS.map(o=>`<option ${o===op?'selected':''}>${o}</option>`).join('')}</select>`:''}</div>`).join('')||'<p class="s" style="margin:0">Sin trabajos asignados.</p>'}</div>`}).join('')}</div>`)}
-function vInc(){const I=inc(),O=ok2();
- return coShell(`<div class="hd"><div><h1>Partes por validar</h1><p class="s" style="margin:0">Primero los que tienen aviso o no se pudieron revisar</p></div>${O.length?`<button class="btn sec" data-a="bulk">Validar los ${O.length} sin aviso</button>`:''}</div>
- ${I.length||O.length?`${I.length?`<h2>Con aviso o sin revisar <span class="s">${I.length}</span></h2><div class="list">${I.map(liP).join('')}</div>`:''}${O.length?`<h2>Sin avisos <span class="s">${O.length}</span></h2><div class="list">${O.map(liP).join('')}</div>`:''}`
+function vInc(){const P=pend(),I=P.filter(conAviso),O=P.filter(j=>!conAviso(j));
+ return coShell(`<div class="hd"><div><h1>Partes por validar <span class="s" style="font-size:20px">(${P.length})</span></h1><p class="s" style="margin:0">${P.length?(I.length?`De ellos, ${I.length} con aviso: van primero`:'Todos sin avisos'):''}</p></div>${O.length?`<button class="btn sec" data-a="bulk">Validar los ${O.length} sin aviso</button>`:''}</div>
+ ${P.length?`${I.length?`<h2>Con aviso <span class="s">${I.length}</span></h2><div class="list">${I.map(liP).join('')}</div>`:''}${O.length?`<h2>Sin avisos <span class="s">${O.length}</span></h2><div class="list">${O.map(liP).join('')}</div>`:''}`
  :`<div class="card empty"><div class="ic" style="color:var(--verde)">✓</div><h2>No hay partes por validar</h2><p class="s" style="margin:0">${fact().length} ${fact().length===1?'trabajo validado listo':'trabajos validados listos'} para el cierre.</p><a class="btn sec" href="#cierre">Ir al cierre</a></div>`}`)}
-function vFact(){const F=fact();
+function vFact(){const F=fact(),Ad=S.jobs.filter(j=>j.val==='admin');
  return coShell(`<div class="hd"><div><h1>Cierre</h1><p class="s" style="margin:0">Trabajos terminados y validados, listos para pasar a administración</p></div>${F.length?`<button class="btn" data-a="admin">Pasar ${F.length} a administración</button>`:''}</div>
- ${F.length?`<div class="list">${F.map(j=>`<div class="li"><span><span class="t">${esc(j.boat)}</span> <span class="s">· ${esc(TASK[j.task].n)} · ${esc(j.op)}</span><br><span class="s">${dur(j.parte.fin-j.parte.ini)} · ${j.parte.mats.map(m=>esc(MAT[m.id].n)+' '+fmt(m.q)+' '+MAT[m.id].u).join(' · ')||'sin material'}</span></span><span class="tag ok">Validado</span></div>`).join('')}</div>`
+ ${F.length?`<div class="list">${F.map(j=>`<div class="li"><span><span class="t">${esc(j.boat)}</span> <span class="s">· ${esc(TASK[j.task].n)} · ${esc(j.op)}</span><br><span class="s">${dur(j.parte.fin-j.parte.ini)} · ${j.parte.mats.map(m=>esc(mN(m))+' '+fmt(m.q)+' '+esc(mU(m))).join(' · ')||'sin material'}</span></span><span class="tag ok">Validado</span></div>`).join('')}</div>`
   :`<div class="card empty"><div class="ic">€</div><h2>Todavía no hay trabajos validados</h2><p class="s" style="margin:0">Cuando valides un parte en «Partes por validar», aparecerá aquí.</p><a class="btn sec" href="#panel">Ir al panel</a></div>`}
- ${S.admin.length?`<p class="s">Enviados a administración en esta sesión: ${S.admin.length}.</p>`:''}`)}
-function vDetail(){const j=job(V.detail);if(!j)return '';const p=j.parte;
+ ${Ad.length?`<p class="s">Pasados a administración: ${Ad.length}.</p>`:''}
+ <p class="s" style="margin-top:20px">Datos de ejemplo para pruebas. <button class="lnk" data-a="resetask">Restablecer datos de ejemplo</button></p>`)}
+function vDetail(){const j=job(V.detail);if(!j||!j.parte)return '';const p=j.parte,ot=p.mats.filter(m=>m.otro);
  return `<div class="scrim" style="align-items:stretch;justify-content:flex-end" data-a="close"><aside class="side" role="dialog" aria-label="Detalle de parte" data-stop="1">
  <div style="display:flex;justify-content:space-between;align-items:center"><h1>${esc(j.boat)}</h1><button class="btn sec sm" data-a="close">Cerrar</button></div>
  <p class="s" style="margin:-8px 0 0">${esc(TASK[j.task].n)} · ${esc(j.op)} · ${esc(j.day===T?'hoy':dlabel(j.day))}</p>
- ${p.ia.st==='aviso'?`<div class="avbox"><b>⚠ ${esc(p.ia.txt)}</b><span class="s" style="color:inherit">✦ Aviso automático (IA) · puede equivocarse · el operario lo envió igual</span></div>`:p.ia.st==='sinrev'?`<div class="avbox"><b>Sin revisión automática</b><span class="s" style="color:inherit">La IA no respondió al guardar. Revisa el material a mano.</span></div>`:''}
- <div class="dl"><div><span>Horas</span><b>${hm(p.ini)}–${hm(p.fin)} · ${dur(p.fin-p.ini)}</b></div>${p.mats.map(m=>`<div><span>${esc(MAT[m.id].n)}</span><b>${fmt(m.q)} ${MAT[m.id].u}</b></div>`).join('')||'<div><span>Material</span><b>Sin material</b></div>'}</div>
- <button class="btn big full" data-a="validate" data-id="${j.id}">Validar</button>
+ ${p.aviso?`<div class="avbox"><b>⚠ ${esc(p.aviso.txt)}</b><span class="s" style="color:inherit">Aviso automático (regla fija) · el operario lo envió igual</span></div>`:''}
+ ${ot.length?`<div class="avbox"><b>Material fuera de la lista: ${ot.map(m=>esc(mN(m))).join(', ')}</b><span class="s" style="color:inherit">Compruébalo y, si se repite, añádelo al catálogo de la tarea</span></div>`:''}
+ <div class="dl"><div><span>Horas</span><b>${hm(p.ini)}–${hm(p.fin)} · ${dur(p.fin-p.ini)}</b></div>${p.mats.map(m=>`<div><span>${esc(mN(m))}</span><b>${fmt(m.q)} ${esc(mU(m))}</b></div>`).join('')||'<div><span>Material</span><b>Sin material</b></div>'}</div>
+ ${j.val==='pend'?`<button class="btn big full" data-a="validate" data-id="${j.id}">Validar</button>
  <div class="card" style="display:grid;gap:10px"><h2>Devolver al operario</h2><label class="f">Motivo<select data-a="devm"><option value="">Elegir…</option>${MOT.map(m=>`<option ${V.devM===m?'selected':''}>${m}</option>`).join('')}</select></label>
- <label class="f">Qué tiene que corregir (opcional)<input id="devt" value="${esc(V.devT)}" data-a="devt"></label><button class="btn sec full" data-a="devolver" data-id="${j.id}" ${V.devM?'':'disabled'}>Devolver con este motivo</button></div></aside></div>`}
+ <label class="f">Qué tiene que corregir (opcional)<input id="devt" value="${esc(V.devT)}" data-a="devt"></label><button class="btn sec full" data-a="devolver" data-id="${j.id}" ${V.devM?'':'disabled'}>Devolver con este motivo</button></div>`:`<span class="tag ok">Ya validado</span>`}</aside></div>`}
 function vNew(){const n=V.newJob;if(!n)return '';const ok=n.boat&&n.task&&n.op&&n.day;
  return `<div class="scrim" style="align-items:stretch;justify-content:flex-end" data-a="close"><aside class="side" role="dialog" aria-label="Nuevo trabajo" data-stop="1">
  <div style="display:flex;justify-content:space-between;align-items:center"><h1>Nuevo trabajo</h1><button class="btn sec sm" data-a="close">Cerrar</button></div>
  ${[['boat','Barco',Object.keys(BOAT).map(b=>[b,b+' · '+BOAT[b].p])],['task','Tarea',Object.entries(TASK).map(([k,t])=>[k,t.n])],['op','Operario',OPS.map(o=>[o,o])],['day','Día',[0,1,2].map(i=>[addD(T,i),i?dlabel(addD(T,i)):'Hoy'])],['h','Hora',['08:00','09:00','10:00','11:00','12:00','14:00','15:00','16:00'].map(h=>[h,h])]]
   .map(([k,l,o])=>`<label class="f">${l}<select data-a="nj" data-k="${k}"><option value="">Elegir…</option>${o.map(([v,t])=>`<option value="${esc(v)}" ${n[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`).join('')}
- <button class="btn big full" data-a="njsave" ${ok?'':'disabled'}>Guardar trabajo</button>${ok?'':'<p class="s" style="margin:0;text-align:center">Elige barco, tarea, operario y día</p>'}</aside></div>`}
-
-/* ================= panel de pruebas ================= */
-function vTst(){return `<button data-a="tst" aria-expanded="${SIM.open}">Probar<span class="lg"> estados</span> ▾</button>${SIM.open?`<div class="tstp"><b>Simular situaciones</b>
- ${[['off','Sin cobertura'],['iaErr','La IA no responde'],['slow','Carga lenta (3,5 s)'],['empty','Operario sin trabajos']].map(([k,l])=>`<label><input type="checkbox" data-a="sim" data-k="${k}" ${SIM[k]?'checked':''}>${l}</label>`).join('')}
- <button class="btn sec sm" data-a="reset">Restablecer datos de ejemplo</button><span class="s">Solo para probar el prototipo. No forma parte de la app.</span></div>`:''}`}
+ <button class="btn big full" data-a="njsave" ${ok&&!V.saving?'':'disabled'}>${V.saving?'<span class="spin"></span> Guardando…':'Guardar trabajo'}</button>${ok?'':'<p class="s" style="margin:0;text-align:center">Elige barco, tarea, operario y día</p>'}</aside></div>`}
 
 /* ================= render ================= */
 function render(){const v=V.view;document.body.className=OPV.includes(v)?'opv':COV.includes(v)?'cov':'';
- $('#who').innerHTML=U?`${esc(U.n)}<small>${U.r==='op'?'Operario':'Coordinador'}</small>`:'';
- $('#offbar').innerHTML=SIM.off?'<div class="off">Sin cobertura · tus partes se guardan en el móvil y se enviarán solos</div>':'';
- $('#app').innerHTML=v==='perfil'?vPerfil():v==='mis-trabajos'?vMis():v==='parte'?vParte():v==='enviado'?vEnviado():v==='panel'?vPanel():v==='asignacion'?vAsig():v==='validar'?vInc():v==='cierre'?vFact():'';
- $('#layer').innerHTML=vSheet()+vDetail()+vNew();$('#tst').innerHTML=vTst()}
+ $('#who').innerHTML=U?`${esc(U.n)}<small>${U.r==='op'?'Operario':'Coordinadora'}</small>`:'';
+ $('#swp').innerHTML=U?`<button class="swb" data-a="logout">⇄ Cambiar perfil</button>`:'';
+ paintNet();
+ $('#app').innerHTML=NET.st==='error'&&!S.jobs.length&&v!=='perfil'?vError():v==='perfil'?vPerfil():v==='mis-trabajos'?vMis():v==='parte'?vParte():v==='enviado'?vEnviado():v==='panel'?vPanel():v==='asignacion'?vAsig():v==='validar'?vInc():v==='cierre'?vFact():'';
+ $('#layer').innerHTML=vSheet()+vDetail()+vNew()}
+let pendRender=false;
+function softRender(){const a=document.activeElement;if(a&&a.matches('input,select,textarea')){pendRender=true;return}render()}
+document.addEventListener('focusout',()=>{if(pendRender){pendRender=false;setTimeout(render,0)}});
+setInterval(()=>{const nT=ymd(new Date());if(nT!==T){T=nT;loadResumen().then(render)}if(['mis-trabajos','panel'].includes(V.view)&&!V.sheet)softRender()},30000);
 
 /* ================= eventos ================= */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
  if(a==='close'&&e.target.closest('[data-stop]')&&!e.target.closest('button'))return;
- if(['sinmat','sim','devm','reasig','nj'].includes(a))return;
+ if(['sinmat','devm','reasig','nj','otn','devt'].includes(a))return;
  const d=V.draft;
  switch(a){
   case 'pick':U={r:b.dataset.r,n:b.dataset.n};saveU();go(U.r==='op'?'mis-trabajos':'panel');break;
-  case 'logout':U=null;saveU();go('perfil');break;
-  case 'start':startJob(b.dataset.id);break;
-  case 'back':V.draft=null;V.sent=null;go('mis-trabajos');break;
+  case 'logout':U=null;saveU();V.draft=null;V.sent=null;go('perfil');break;
+  case 'reload':location.reload();break;
+  case 'startc':startClock(b.dataset.id);break;
+  case 'stop':V.sheet=null;openParte(b.dataset.id,true);break;
+  case 'open':openParte(b.dataset.id,false);break;
+  case 'back':V.draft=null;V.sent=null;V.proposed=false;go('mis-trabajos');break;
   case 'finish':{const n=nowR5();d.fin=job(d.id).day===T&&n>d.ini&&n-d.ini<=720?n:d.ini+60;render();break}
   case 'hstep':{const f=b.dataset.f;d[f]=Math.max(0,Math.min(1435,d[f]+ +b.dataset.v));render();break}
-  case 'addmat':V.sheet={k:'mat'};render();break;
-  case 'pickmat':{const m=b.dataset.m;const ex=d.mats.find(x=>x.id===m);if(ex)ex.q=Math.round((ex.q+MAT[m].st)*100)/100;else d.mats.push({id:m,q:MAT[m].st});d.sinMat=false;render();break}
-  case 'mq':{const m=d.mats[+b.dataset.i];m.q=Math.max(0,Math.round((m.q+ +b.dataset.v*MAT[m.id].st)*100)/100);render();break}
+  case 'hab':{const m=b.dataset.m;d.mats.push({id:m,n:MAT[m].n,u:MAT[m].u,q:+b.dataset.q});d.sinMat=false;render();toast('Añadido: '+MAT[m].n+' · ajusta la cantidad si hace falta');break}
+  case 'addmat':V.sheet={k:'mat',o:null};render();break;
+  case 'pickmat':{const m=b.dataset.m;const ex=d.mats.find(x=>x.id===m);if(ex)ex.q=Math.round((ex.q+MAT[m].st)*100)/100;else d.mats.push({id:m,n:MAT[m].n,u:MAT[m].u,q:MAT[m].st});d.sinMat=false;render();break}
+  case 'otro':V.sheet.o={n:'',u:'ud.',q:1};render();setTimeout(()=>$('#otn')?.focus(),0);break;
+  case 'otu':V.sheet.o.u=b.dataset.u;V.sheet.o.q=b.dataset.u==='ud.'?Math.max(1,Math.round(V.sheet.o.q)):V.sheet.o.q;render();break;
+  case 'otq':{const o=V.sheet.o,st=o.u==='ud.'?1:0.5;o.q=Math.max(0,Math.round((o.q+ +b.dataset.v*st)*100)/100);render();break}
+  case 'otadd':{const o=V.sheet.o;d.mats.push({id:'otro',n:o.n.trim(),u:o.u,q:o.q,otro:true});d.sinMat=false;V.sheet={k:'mat',o:null};render();toast('Añadido: '+o.n.trim());break}
+  case 'mq':{const m=d.mats[+b.dataset.i];m.q=Math.max(0,Math.round((m.q+ +b.dataset.v*mSt(m))*100)/100);render();break}
   case 'mrm':d.mats.splice(+b.dataset.i,1);render();break;
   case 'save':saveParte();break;
-  case 'iacancel':{V.sheet=null;commit(d,{st:'sinrev'});break}
-  case 'iaadd':{const m=V.sheet.r.m;V.sheet={k:'mat'};if(!d.mats.some(x=>x.id===m))d.mats.push({id:m,q:MAT[m].st});render();toast('Añadido. Ajusta la cantidad y vuelve a guardar');break}
-  case 'iaback':V.sheet=null;render();break;
-  case 'iasend':{const r=V.sheet.r;commit(d,{st:'aviso',txt:r.txt},true);break}
+  case 'avadd':{const m=V.sheet.r.m;V.sheet=null;if(!d.mats.some(x=>x.id===m)){const h=TASK[job(d.id).task].hab.find(x=>x[0]===m);d.mats.push({id:m,n:MAT[m].n,u:MAT[m].u,q:h?h[1]:MAT[m].st})}render();toast('Añadido. Revisa la cantidad y vuelve a guardar');break}
+  case 'avsend':commit(d,V.sheet.r);break;
   case 'close':V.sheet=null;V.detail=null;V.newJob=null;render();break;
+  case 'resetask':V.sheet={k:'reset'};render();break;
+  case 'reset':resetDemo();break;
+  case 'genres':genResumen();break;
   case 'detail':V.detail=b.dataset.id;V.devM='';V.devT='';render();break;
-  case 'validate':{const j=job(b.dataset.id);j.val='ok';save();V.detail=null;toast('Validado · '+j.boat+' pasa al Cierre');render();break}
-  case 'devolver':{const j=job(b.dataset.id);j.st='corregir';j.val=null;j.dev={motivo:V.devM,txt:V.devT.trim()};save();V.detail=null;toast('Devuelto a '+j.op+' con el motivo «'+V.devM+'»');render();break}
-  case 'bulk':{const O=ok2();O.forEach(j=>j.val='ok');save();toast(O.length+' partes validados · pasan al Cierre');render();break}
-  case 'admin':{const F=fact();F.forEach(j=>{j.val='admin';S.admin.push(j.id)});save();toast(F.length+' trabajos pasados a administración');render();break}
+  case 'validate':{const j=job(b.dataset.id);j.val='ok';V.detail=null;render();const ok=await persist(j);toast(ok?'Validado · '+j.boat+' pasa al Cierre':'Validado en este equipo · se enviará al recuperar conexión');break}
+  case 'devolver':{const j=job(b.dataset.id);j.st='corregir';j.val=null;j.dev={motivo:V.devM,txt:V.devT.trim()};V.detail=null;render();const ok=await persist(j);toast(ok?'Devuelto a '+j.op+' con el motivo «'+V.devM+'»':'Devuelto · se enviará al recuperar conexión');break}
+  case 'bulk':{const O=pend().filter(j=>!conAviso(j));O.forEach(j=>{j.val='ok';Q[j.id]=toRow(j)});saveQ();render();await flush();const ok=!O.some(j=>Q[j.id]);toast(ok?O.length+' partes validados · pasan al Cierre':'Validados · se enviarán al recuperar conexión');break}
+  case 'admin':{const F=fact();F.forEach(j=>{j.val='admin';Q[j.id]=toRow(j)});saveQ();render();await flush();const ok=!F.some(j=>Q[j.id]);toast(ok?F.length+' trabajos pasados a administración':'Se enviarán al recuperar conexión');break}
   case 'newjob':V.newJob={boat:'',task:'',op:'',day:T,h:'09:00'};render();break;
-  case 'njsave':{const n=V.newJob;S.jobs.push({id:'j'+Date.now().toString(36),boat:n.boat,task:n.task,op:n.op,day:n.day,h:n.h||'09:00',st:'pendiente'});save();V.newJob=null;toast('Asignado a '+n.op+' · ya le aparece en «Mis trabajos»');render();break}
-  case 'retry':SIM.iaErr=false;load();break;
-  case 'tst':SIM.open=!SIM.open;render();break;
-  case 'reset':S=seed();save();V.draft=null;V.sent=null;toast('Datos de ejemplo restablecidos');route();break}});
-document.addEventListener('change',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  case 'njsave':{const n=V.newJob;const j={id:uid(),boat:n.boat,task:n.task,op:n.op,day:n.day,h:n.h||'09:00',st:'pendiente',run:null,parte:null,val:null,dev:null};
+   S.jobs.push(j);V.saving=true;render();const ok=await persist(j);V.saving=false;V.newJob=null;render();toast(ok?'Asignado a '+n.op+' · ya le aparece en «Mis trabajos»':'Guardado · se enviará al recuperar conexión');break}
+ }});
+document.addEventListener('change',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='sinmat'){V.draft.sinMat=b.checked;render()}
- else if(a==='sim'){SIM[b.dataset.k]=b.checked;if(b.dataset.k==='off'&&!b.checked){const P=S.jobs.filter(j=>j.st==='pendiente_envio');P.forEach(j=>{j.st='enviado';j.parte.ia=SIM.iaErr?{st:'sinrev'}:review({id:j.id,...j.parte});if(j.parte.ia.st==='aviso')j.parte.conf=true});if(P.length){save();toast('Cobertura recuperada · '+P.length+(P.length===1?' parte enviado':' partes enviados'))}}
-  if(['slow','empty'].includes(b.dataset.k))load();else render()}
  else if(a==='devm'){V.devM=b.value;render()}
- else if(a==='reasig'){const j=job(b.dataset.id);j.op=b.value;save();toast(j.boat+' reasignado a '+b.value);render()}
+ else if(a==='reasig'){const j=job(b.dataset.id);j.op=b.value;render();const ok=await persist(j);toast(ok?j.boat+' reasignado a '+b.value:'Reasignado · se enviará al recuperar conexión')}
  else if(a==='nj'){V.newJob[b.dataset.k]=b.value;render()}});
-document.addEventListener('input',e=>{if(e.target.dataset.a==='devt')V.devT=e.target.value});
-route();
+document.addEventListener('input',e=>{const a=e.target.dataset.a;
+ if(a==='devt')V.devT=e.target.value;
+ if(a==='otn'&&V.sheet?.o){V.sheet.o.n=e.target.value;const btn=document.querySelector('[data-a="otadd"]');if(btn){btn.disabled=!(e.target.value.trim()&&V.sheet.o.q>0);btn.textContent='Añadir «'+(e.target.value.trim()||'…')+'»'}}});
+addEventListener('online',()=>{paintNet();flush()});addEventListener('offline',paintNet);
+setInterval(()=>{if(pendingIds().length)flush()},20000);
+
+/* ================= arranque ================= */
+(async()=>{route();
+ if(!sb){V.loading=false;NET.st='error';NET.err='La app no tiene configurado el servidor (config.js).';render();return}
+ try{await loadAll();NET.st=pendingIds().length?'cola':'ok';await loadResumen()}catch(e){NET.st='error';NET.err='No hay conexión con el servidor. '+(e.message||'')}
+ V.loading=false;render();subscribe();flush()})();
 }
 </script>
 </body>
