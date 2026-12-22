@@ -74,6 +74,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .blk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
 .blk h2{display:flex;justify-content:space-between;align-items:baseline}
 .blk.mat{border:2px solid var(--azul)}
+.blk.fixme{border:3px solid var(--rojo);background:var(--rojo-s)}.fixhint{background:var(--rojo);color:#fff;border-radius:8px;padding:6px 10px;font-weight:600;font-size:15px}
 .step{display:grid;grid-template-columns:auto 56px 1fr 56px;align-items:center;gap:8px}.step span{font-weight:600}
 .step b{font:700 28px "Barlow Condensed",sans-serif;text-align:center}
 .pm{min-height:56px;min-width:56px;border-radius:10px;border:2px solid var(--azul);background:transparent;color:var(--azul);font-size:26px;font-weight:600}
@@ -324,7 +325,8 @@ function openParte(id,stopNow){const j=job(id),p=j.parte;
  let ini=p?p.ini:j.run!=null?j.run:hToMin(j.h),fin=p?p.fin:null;
  ini=Math.round(ini/5)*5;
  if(stopNow&&!p){if(j.day===T){fin=Math.max(ini+5,nowR5())}else{fin=Math.max(ini+60,Math.min(17*60,ini+TASK[j.task].lim*60));V.proposed=true}}
- V.draft={id,ini,fin,mats:p?p.mats.map(m=>({...m})):[],sinMat:p?!!p.sinMat:false};
+ const devMat=j.st==='corregir'&&/material/i.test(j.dev?.motivo||''); /* si lo devolvieron por el material, no puede seguir marcado «sin material» */
+ V.draft={id,ini,fin,mats:p?p.mats.map(m=>({...m})):[],sinMat:p&&!devMat?!!p.sinMat:false};
  V.proposed=!!(stopNow&&!p&&j.day!==T);go('parte')}
 function saveParte(){const d=V.draft;if(check(d)||V.saving)return;
  const a=aviso(d);if(a){V.sheet={k:'aviso',r:a};render();return}commit(d,null)}
@@ -347,6 +349,11 @@ function vPerfil(){return `<div class="picker"><h1>¿Quién eres?</h1><p class="
  <div class="lbl">Coordinadora de explanada</div><button class="pp" data-a="pick" data-r="co" data-n="${COORD}"><b>${COORD}</b><span class="s">Asignar y revisar ›</span></button>
  <p class="s" style="margin-top:20px">Para probar: todos los datos son de ejemplo. <button class="lnk" data-a="resetask">Restablecer datos de ejemplo</button></p></div>`}
 function vError(){return `<div class="op"><div class="card empty"><div class="ic">⚠</div><h2>No se pueden cargar los trabajos</h2><p class="s" style="margin:0">${esc(NET.err||'Comprueba la conexión')}</p><button class="btn" data-a="reload">Reintentar</button></div></div>`}
+
+/* ================= datos de ejemplo de otro día ================= */
+function staleNote(){if(V.loading||S.jobs.filter(j=>j.day===T).length>1)return ''; /* los datos de ejemplo traen 8 trabajos para «hoy»; con 0-1 son de otro día */
+ const last=S.jobs.map(j=>j.day).filter(d=>d<T).sort().pop();
+ return `<div class="card" style="border:2px dashed var(--ambar);background:var(--ambar-s);display:grid;gap:8px"><b style="color:var(--ambar)">Hoy no hay trabajos de ejemplo</b><span class="s" style="color:var(--ink)">Los datos de prueba se cargaron ${last?'el '+esc(dlabel(last)):'otro día'}. Para probar el recorrido completo, carga los de hoy.</span><button class="btn sec sm" style="justify-self:start" data-a="resetask">Cargar datos de ejemplo para hoy</button></div>`}
 
 /* ================= vistas: operario ================= */
 const skOp=()=>`<div class="op" aria-busy="true"><div class="sk" style="height:28px;width:55%"></div><div class="sk" style="width:38%"></div>
@@ -378,10 +385,11 @@ function vMis(){
  const rest=restL.map(j=>`<div class="job"><span class="row"><span class="t">${esc(j.boat)}</span><b>${esc(j.h)}</b></span><span class="s">${esc(TASK[j.task].n)} · ${esc(BOAT[j.boat].p)}</span>
    <button class="btn sec sm" style="justify-self:start;margin-top:6px" data-a="startc" data-id="${j.id}">▶ Empezar</button></div>`).join('');
  const hech=done.map(j=>`<div class="job"><span class="row"><span class="t">${esc(j.boat)}</span>${Q[j.id]?'<span class="tag av">Pendiente de enviar</span>':j.parte?.aviso?'<span class="tag av">Enviado con aviso</span>':j.val==='ok'||j.val==='admin'?'<span class="tag ok">✓ Validado</span>':'<span class="tag ok">✓ Enviado</span>'}</span><span class="s">${esc(TASK[j.task].n)} · ${hm(j.parte.ini)}–${hm(j.parte.fin)}</span></div>`).join('');
- if(!today.length&&!fix.length&&!olv.length)return `<div class="op">${head}<div class="card empty"><div class="ic">📋</div><h2>Hoy no tienes trabajos asignados</h2><p class="s" style="margin:0">Cuando la coordinadora te asigne uno, aparecerá aquí.</p></div>${call}</div>`;
- return `<div class="op">${head}${olvC}${fixC}${main}${rest?`<div class="lbl">Después</div>${rest}`:''}${hech?`<div class="lbl">Hechos</div>${hech}`:''}${call}</div>`}
+ if(!today.length&&!fix.length&&!olv.length)return `<div class="op">${head}${staleNote()}<div class="card empty"><div class="ic">📋</div><h2>Hoy no tienes trabajos asignados</h2><p class="s" style="margin:0">Cuando la coordinadora te asigne uno, aparecerá aquí.</p></div>${call}</div>`;
+ return `<div class="op">${head}${staleNote()}${olvC}${fixC}${main}${rest?`<div class="lbl">Después</div>${rest}`:''}${hech?`<div class="lbl">Hechos</div>${hech}`:''}${call}</div>`}
 
 function vParte(){const d=V.draft,j=job(d.id);if(!j)return '';const t=TASK[j.task],e=check(d);
+ const mot=(j.st==='corregir'&&j.dev?.motivo)||'',fixH=/Horas/.test(mot),fixM=/material/i.test(mot);
  const have=d.mats.map(m=>m.id);
  const hab=t.hab.filter(([id])=>!have.includes(id));
  const mats=d.mats.map((m,i)=>`<div class="ml"><span><b>${esc(mN(m))}</b>${m.otro?' <span class="tag av">Fuera de la lista</span>':''}<span class="s" style="display:block">en ${mU(m)==='L'?'litros':mU(m)==='kg'?'kilos':'unidades'}</span></span>
@@ -390,13 +398,13 @@ function vParte(){const d=V.draft,j=job(d.id);if(!j)return '';const t=TASK[j.tas
  return `<div class="op"><button class="back" data-a="back">← Mis trabajos</button>
  ${j.dev?`<div class="err">Devuelto por la coordinadora: ${esc(j.dev.motivo)}${j.dev.txt?' · '+esc(j.dev.txt):''}</div>`:''}
  <div><h1>${esc(j.boat)}</h1><p class="s" style="margin:0;font-size:17px">${esc(t.n)} · ${esc(BOAT[j.boat].p)} · ${fmt(BOAT[j.boat].e)} m</p></div>
- <section class="blk"><h2>1 · Horas <span class="s">${esc(j.day===T?'hoy':dlabel(j.day))}</span></h2>
+ <section class="blk ${fixH?'fixme':''}">${fixH?'<div class="fixhint">↓ Corrige aquí las horas</div>':''}<h2>1 · Horas <span class="s">${esc(j.day===T?'hoy':dlabel(j.day))}</span></h2>
   ${V.proposed?`<div class="note">Hora de fin propuesta. Ajústala con + y − si no es la real.</div>`:''}
   <div class="step"><span>Inicio</span><button class="pm" data-a="hstep" data-f="ini" data-v="-5" aria-label="Inicio 5 minutos antes">−</button><b>${hm(d.ini)}</b><button class="pm" data-a="hstep" data-f="ini" data-v="5" aria-label="Inicio 5 minutos después">+</button></div>
   <div class="step"><span>Fin&nbsp;&nbsp;&nbsp;</span><button class="pm" data-a="hstep" data-f="fin" data-v="-5" aria-label="Fin 5 minutos antes" ${d.fin==null?'disabled':''}>−</button><b>${hm(d.fin)}</b><button class="pm" data-a="hstep" data-f="fin" data-v="5" aria-label="Fin 5 minutos después" ${d.fin==null?'disabled':''}>+</button></div>
   ${d.fin==null?`<button class="btn sec full" data-a="finish">■ Terminar ahora</button>`:''}
   <div class="tot"><span>Total</span><b>${d.fin!=null&&d.fin>d.ini?dur(d.fin-d.ini):'—'}</b></div></section>
- <section class="blk mat"><h2>2 · ¿Qué material has usado?</h2>
+ <section class="blk mat ${fixM?'fixme':''}">${fixM?'<div class="fixhint">↓ Corrige aquí el material</div>':''}<h2>2 · ¿Qué material has usado?</h2>
   ${hab.length?`<div><div class="s" style="margin-bottom:6px">Lo habitual en ${esc(t.n.toLowerCase())} · un toque para añadir</div><div class="hab">${hab.map(([id,q])=>`<button class="hb" data-a="hab" data-m="${id}" data-q="${q}">+ ${esc(MAT[id].n)} · ${fmt(q)} ${MAT[id].u}</button>`).join('')}</div></div>`:''}
   ${mats}
   <button class="btn ${d.mats.length?'sec':''} full" data-a="addmat">+ Otro material</button>
@@ -461,7 +469,7 @@ function vAI(){const r=RES,d=r.data;
 function vPanel(){if(V.loading)return skCo();
  const td=S.jobs.filter(j=>j.day===T),sinEmp=td.filter(j=>j.st==='pendiente'),P=pend(),A=P.filter(conAviso),F=fact(),O=olvAll();
  const nOtro=P.filter(j=>j.parte.mats.some(m=>m.otro)).length,nAv=P.filter(j=>j.parte.aviso).length;
- return coShell(`<div class="hd"><div><h1>Panel del día</h1><p class="s" style="margin:0">${cap(dlabel(T))}</p></div></div>
+ return coShell(`<div class="hd"><div><h1>Panel del día</h1><p class="s" style="margin:0">${cap(dlabel(T))}</p></div></div>${staleNote()}
  <div class="hero">
   <div class="hm ${P.length?'':'zero'}"><span class="lab">Partes por validar</span>
    <div class="big"><span class="n">${P.length}</span><span>${P.length?(A.length?`de ellos, <b>${A.length} con aviso</b>`:'todos sin avisos'):'Nada pendiente'}</span></div>
